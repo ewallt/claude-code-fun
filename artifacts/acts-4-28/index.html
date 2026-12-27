@@ -1,0 +1,391 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Acts 4:28 Reconsidered</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Navy & Gold: single reading column on deep navy, gold rules marking each movement of the argument */
+:root {
+  --bg: #031A30;
+  --panel: rgba(4, 28, 51, 0.90);
+  --ink: #F7F4ED;
+  --muted: #C7D0D8;
+  --gold: #D6A93D;
+  --gold-light: #F0CF79;
+  --rule: rgba(214, 169, 61, 0.48);
+  --rule-faint: rgba(214, 169, 61, 0.22);
+
+  --display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --ui: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 18px;
+  line-height: 1.72;
+  margin: 0;
+  padding: 0;
+  background:
+    radial-gradient(90% 46% at 50% -8%, rgba(40, 96, 158, 0.26), transparent 70%),
+    linear-gradient(180deg, #021426 0%, #031A30 45%, #021426 100%);
+  background-attachment: fixed;
+}
+
+.bar {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 10;
+  background: rgba(2, 20, 38, 0.96);
+  border-bottom: 1px solid var(--rule-faint);
+  display: flex;
+  gap: 8px;
+  padding: 0 16px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.tab {
+  appearance: none;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  font-family: var(--ui);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 15px 10px 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  margin-bottom: -1px;
+}
+.tab[aria-selected="true"] { color: var(--gold-light); border-bottom-color: var(--gold); }
+.tab:focus-visible { outline: 1px solid var(--gold); outline-offset: -5px; }
+
+.wrap {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding-inline: 20px;
+  padding-block: 46px 80px;
+}
+
+.series {
+  font-family: var(--ui);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0 0 16px;
+}
+h1 {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(2.3rem, 7.5vw, 3.4rem);
+  line-height: 1.06;
+  color: var(--ink);
+  margin: 0 0 20px;
+  text-wrap: balance;
+}
+.standfirst {
+  font-family: var(--display);
+  font-size: 1.35rem;
+  line-height: 1.5;
+  color: var(--gold-light);
+  margin: 0 0 40px;
+  max-width: 32rem;
+}
+
+.verse {
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: 26px 0;
+  margin: 0 0 48px;
+  text-align: center;
+}
+.verse p {
+  font-family: var(--display);
+  font-size: 1.5rem;
+  line-height: 1.42;
+  color: var(--ink);
+  margin: 0 0 12px;
+}
+.verse cite {
+  font-family: var(--ui);
+  font-style: normal;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+section.point { margin-bottom: 42px; }
+section.point > h2 {
+  font-family: var(--display);
+  font-size: 1.52rem;
+  font-weight: 600;
+  line-height: 1.26;
+  color: var(--gold-light);
+  margin: 0 0 16px;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule-faint);
+  text-wrap: balance;
+}
+.num {
+  display: block;
+  font-family: var(--ui);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+section.point p { margin: 0 0 16px; color: var(--muted); }
+section.point p:last-child { margin-bottom: 0; }
+section.point em { color: var(--ink); font-style: italic; }
+
+.gk {
+  font-family: var(--display);
+  font-size: 1.14em;
+  color: var(--gold-light);
+  white-space: nowrap;
+}
+.lat { font-style: italic; color: var(--ink); }
+
+blockquote.pull {
+  margin: 22px 0;
+  padding: 20px 22px;
+  background: var(--panel);
+  border: 1px solid var(--rule-faint);
+  border-left: 3px solid var(--gold);
+}
+blockquote.pull p {
+  font-family: var(--display);
+  font-size: 1.3rem;
+  line-height: 1.45;
+  color: var(--ink);
+  margin: 0 0 12px;
+}
+blockquote.pull footer {
+  font-family: var(--ui);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.close {
+  margin-top: 52px;
+  padding-top: 30px;
+  border-top: 1px solid var(--rule);
+}
+.close p {
+  font-family: var(--display);
+  font-size: 1.42rem;
+  line-height: 1.48;
+  color: var(--ink);
+  margin: 0 0 16px;
+}
+.close p:last-child { margin-bottom: 0; }
+
+/* Plain text tab */
+.plain-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.plain-head h2 {
+  font-family: var(--ui);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0;
+}
+.copybtn {
+  appearance: none;
+  background: var(--gold);
+  color: #031A30;
+  border: none;
+  font-family: var(--ui);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 10px 20px;
+  cursor: pointer;
+}
+.copybtn:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+#plaintext {
+  width: 100%;
+  min-height: 62vh;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--rule-faint);
+  padding: 20px;
+  font-family: var(--ui);
+  font-size: 0.86rem;
+  line-height: 1.75;
+  resize: vertical;
+  white-space: pre-wrap;
+}
+#plaintext:focus-visible { outline: 1px solid var(--gold); outline-offset: 1px; }
+.hint { font-family: var(--ui); font-size: 0.8rem; color: var(--muted); margin: 14px 0 0; }
+
+[hidden] { display: none !important; }
+</style>
+
+<div class="bar" role="tablist" aria-label="Views">
+  <button class="tab" id="tab-read" role="tab" aria-selected="true" aria-controls="panel-read">Read</button>
+  <button class="tab" id="tab-copy" role="tab" aria-selected="false" aria-controls="panel-copy">Plain text</button>
+</div>
+
+<div class="wrap" id="panel-read" role="tabpanel" aria-labelledby="tab-read">
+  <p class="series">Acts 4:28 · Exegetical note</p>
+  <h1>Not a settled verse</h1>
+  <p class="standfirst">Acts 4:28 is quoted as though it decides whether God foreordains evil acts. It is compatible with that reading. It does not establish it.</p>
+
+  <div class="verse">
+    <p>“For to do whatsoever thy hand and thy counsel determined before to be done.”</p>
+    <cite>Acts 4:28, KJV</cite>
+  </div>
+
+  <section class="point">
+    <h2><span class="num">One</span>The pronoun identifies the things done, not the description under which they were foreordained</h2>
+    <p><span class="gk">ὅσα</span> is the object of both <span class="gk">ποιῆσαι</span> and <span class="gk">προώρισεν</span>, so the things they did and the things foreordained are the same set. But Greek relative pronouns identify referents, not descriptions.</p>
+    <p>One act falls under many descriptions. Pilate's was “yielding to a crowd,” “judicial murder,” and “delivering up the Son.” The pronoun tells you the things done were foreordained. It does not tell you which of those descriptions was in the counsel — and that gap is where the whole dispute lives.</p>
+  </section>
+
+  <section class="point">
+    <h2><span class="num">Two</span>The infinitive at the other end points toward the event</h2>
+    <p><span class="gk">προώρισεν γενέσθαι</span> — foreordained <em>to come to pass</em>, not foreordained <em>them to do</em>. The decreed thing is framed as an eventuality; the agents attach to <span class="gk">ποιῆσαι</span> in a separate clause.</p>
+    <p>Not decisive on its own. But it is a feature of the text the proof-text reading has to explain away rather than one it can appeal to.</p>
+  </section>
+
+  <section class="point">
+    <h2><span class="num">Three</span>The Reformed tradition's own philologist does not give the clean reading</h2>
+    <blockquote class="pull">
+      <p><span class="gk">ποιῆσαι</span> refers not to the <span class="lat">consilia et voluntates Herodis</span>, etc., but to the <span class="lat">eventus consiliorum</span>.</p>
+      <footer>Beza, quoted approvingly by Meyer on Acts 4:27–28</footer>
+    </blockquote>
+    <p>Not their plans and wills — the outcome of those plans. This is Theodore Beza, Calvin's successor at Geneva. Meyer endorses it (“Beza aptly says”) and cites the Lutheran grammarian Flacius alongside him.</p>
+    <p>A Reformed philologist and a Lutheran one, agreeing on a point of construction across the confessional divide, and landing short of what the verse is quoted to prove.</p>
+  </section>
+
+  <section class="point">
+    <h2><span class="num">Four</span>“Hand” cannot carry the weight usually placed on it</h2>
+    <p>Meyer and Knowling both identify a zeugma — a yoking of two nouns to one verb that fits only one of them. <span class="gk">προώρισεν</span> does not logically govern <span class="gk">ἡ χείρ σου</span>. Meyer notes that a different verb, <span class="gk">προητοίμασε</span>, would have been required for the hand to be the thing determining.</p>
+    <p>The determining belongs to the counsel. The hand is carried along by the construction.</p>
+  </section>
+
+  <section class="point">
+    <h2><span class="num">Five</span>The verse applies Psalm 2, where the gathering is opposition</h2>
+    <p>The prayer quotes the psalm two verses earlier: the kings and rulers gather <em>against</em> the LORD and his Anointed, and God's answer is to install his king anyway. The counsel of the nations and the counsel of God stand opposed.</p>
+    <p>A verse applying that psalm is a strange place to prove that the nations' raging was itself the counsel of God.</p>
+  </section>
+
+  <section class="point">
+    <h2><span class="num">Six</span>The commentators who read this for a living do not treat it as settled</h2>
+    <p>Ellicott: the relation of divine purpose to human free agency is stated here without any attempt at a philosophical solution, and no such solution is possible — both facts must be held without a logical formula of reconciliation.</p>
+    <p>Knowling: the giving perhaps involves election but is not identical with it. The Pulpit Commentary: there is no necessity to suppose an absolute predestinating decree.</p>
+  </section>
+
+  <div class="close">
+    <p>The point is not that the Calvinist reading is wrong. It is available, and the Greek does not forbid it.</p>
+    <p>The point is that a text quoted as decisive should not require this much interpretive choosing. When the tradition's own best philologist locates the decree in the <span class="lat">eventus</span> rather than the <span class="lat">voluntates</span>, the verse has stopped being a proof text and become an argument.</p>
+  </div>
+</div>
+
+<div class="wrap" id="panel-copy" role="tabpanel" aria-labelledby="tab-copy" hidden>
+  <div class="plain-head">
+    <h2>Plain text for pasting</h2>
+    <button class="copybtn" id="copybtn" type="button">Copy all</button>
+  </div>
+  <textarea id="plaintext" spellcheck="false" readonly></textarea>
+  <p class="hint" id="hint">Select and copy, or use the button above.</p>
+</div>
+
+<script>
+(function () {
+  var PLAIN = [
+    "ACTS 4:28 IS NOT A SETTLED VERSE",
+    "",
+    "“For to do whatsoever thy hand and thy counsel determined before to be done.” (Acts 4:28, KJV)",
+    "",
+    "Acts 4:28 is quoted as though it decides whether God foreordains evil acts. It is compatible with that reading. It does not establish it.",
+    "",
+    "1. The pronoun identifies the things done, not the description under which they were foreordained.",
+    "",
+    "ὅσα is the object of both ποιῆσαι and προώρισεν, so the things they did and the things foreordained are the same set. But Greek relative pronouns identify referents, not descriptions. One act falls under many descriptions — Pilate's was \"yielding to a crowd,\" \"judicial murder,\" and \"delivering up the Son.\" The pronoun tells you the things done were foreordained. It does not tell you which description was in the counsel, and that gap is where the whole dispute lives.",
+    "",
+    "2. The infinitive at the other end points toward the event.",
+    "",
+    "προώρισεν γενέσθαι — foreordained TO COME TO PASS, not foreordained THEM TO DO. The decreed thing is framed as an eventuality; the agents attach to ποιῆσαι in a separate clause. Not decisive on its own, but it is a feature of the text the proof-text reading has to explain away rather than one it can appeal to.",
+    "",
+    "3. The Reformed tradition's own philologist does not give the clean reading.",
+    "",
+    "Beza: ποιῆσαι refers not to the consilia et voluntates Herodis, etc., but to the eventus consiliorum. Not their plans and wills — the outcome of those plans. This is Theodore Beza, Calvin's successor at Geneva. Meyer endorses it (\"Beza aptly says\") and cites the Lutheran grammarian Flacius alongside him. A Reformed philologist and a Lutheran one, agreeing on a point of construction across the confessional divide, and landing short of what the verse is quoted to prove.",
+    "",
+    "4. \"Hand\" cannot carry the weight usually placed on it.",
+    "",
+    "Meyer and Knowling both identify a zeugma — a yoking of two nouns to one verb that fits only one of them. προώρισεν does not logically govern ἡ χείρ σου. Meyer notes that a different verb, προητοίμασε, would have been required for the hand to be the thing determining. The determining belongs to the counsel; the hand is carried along by the construction.",
+    "",
+    "5. The verse applies Psalm 2, where the gathering is opposition.",
+    "",
+    "The prayer quotes the psalm two verses earlier: the kings and rulers gather AGAINST the LORD and his Anointed, and God's answer is to install his king anyway. The counsel of the nations and the counsel of God stand opposed. A verse applying that psalm is a strange place to prove that the nations' raging was itself the counsel of God.",
+    "",
+    "6. The commentators who read this for a living do not treat it as settled.",
+    "",
+    "Ellicott: the relation of divine purpose to human free agency is stated here without any attempt at a philosophical solution, and no such solution is possible — both facts must be held without a logical formula of reconciliation. Knowling: the giving perhaps involves election but is not identical with it. The Pulpit Commentary: there is no necessity to suppose an absolute predestinating decree.",
+    "",
+    "THE POINT",
+    "",
+    "The point is not that the Calvinist reading is wrong. It is available, and the Greek does not forbid it. The point is that a text quoted as decisive should not require this much interpretive choosing. When the tradition's own best philologist locates the decree in the eventus rather than the voluntates, the verse has stopped being a proof text and become an argument."
+  ].join("\n");
+
+  var ta = document.getElementById("plaintext");
+  ta.value = PLAIN;
+
+  var tabs = [document.getElementById("tab-read"), document.getElementById("tab-copy")];
+  var panels = [document.getElementById("panel-read"), document.getElementById("panel-copy")];
+
+  function select(i) {
+    tabs.forEach(function (t, n) { t.setAttribute("aria-selected", n === i ? "true" : "false"); });
+    panels.forEach(function (p, n) { p.hidden = n !== i; });
+    try { localStorage.setItem("acts428tab", String(i)); } catch (e) {}
+  }
+  tabs.forEach(function (t, i) { t.addEventListener("click", function () { select(i); }); });
+
+  try { if (localStorage.getItem("acts428tab") === "1") select(1); } catch (e) {}
+
+  var btn = document.getElementById("copybtn");
+  var hint = document.getElementById("hint");
+  btn.addEventListener("click", function () {
+    function ok() { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy all"; }, 1800); }
+    function fallback() {
+      ta.removeAttribute("readonly");
+      ta.focus();
+      ta.setSelectionRange(0, ta.value.length);
+      ta.setAttribute("readonly", "readonly");
+      hint.textContent = "Text selected — press Cmd/Ctrl+C to copy.";
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(ta.value).then(ok).catch(fallback);
+    } else {
+      fallback();
+    }
+  });
+})();
+</script>
+
+</body></html>
