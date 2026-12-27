@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en" data-ec="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enhanced Chat Starter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: patient, plain-spoken guide for a retired programmer
+   IDEA: an operator's manual with a live demonstration panel
+   PICTURE: the selected presentation pattern itself, large, under the pattern keys
+   COLOUR and TYPE: Tom's approved navy and gold (dark) / teal (light); Atkinson Hyperlegible
+   LAYOUT: one centred column (max 860px): header, intro, pattern keys, stage, install band */
+html[data-ec=dark]{color-scheme:dark;--page:#0C192D;--panel:#142745;--card:#263E5C;--ink:#F7F4ED;--ink2:#C9D5E5;--title:#FFFFFF;--acc:#F0CD79;--line:#8CDDD3;--div:#536A84;--onacc:#142745;--ctrl:#C9D5E5}
+html[data-ec=light]{color-scheme:light;--page:#F1EEE6;--panel:#FAF8F3;--card:#FFFFFF;--ink:#1B2A3F;--ink2:#4A5A6E;--title:#142745;--acc:#0E6E66;--line:#2F5D8A;--div:#D6D0C2;--onacc:#FFFFFF;--ctrl:#4A5A6E}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--page);color:var(--ink)}
+body{font:17px/1.55 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,h4{color:var(--title);line-height:1.15;margin:0 0 .45em;font-weight:700;text-wrap:balance}
+h1{font-size:clamp(28px,6vw,40px)}h2{font-size:clamp(22px,4.6vw,28px)}h3{font-size:19px}
+p,li,dd,dt,td,th,label,span,legend,strong,b,em,small,div{color:inherit}
+p{margin:0 0 .75em}ul,ol{margin:0 0 .75em;padding-left:1.3em}li{margin:.25em 0}
+a{color:var(--acc);text-underline-offset:3px}
+strong,b{color:var(--title)}
+.muted{color:var(--ink2)}
+.wrap{max-width:860px;margin:0 auto;padding:0 14px}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--acc)!important;outline-offset:2px}
+/* every button sets its own colours so a host cannot override them */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:9px 15px;border-radius:10px;border:2px solid var(--ctrl)!important;background:var(--card)!important;color:var(--ink)!important;cursor:pointer;text-decoration:none;font-size:16px;line-height:1.2;text-align:center}
+.btn.primary,.btn[aria-pressed=true]{background:var(--acc)!important;border-color:var(--acc)!important;color:var(--onacc)!important;font-weight:700}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 0 6px}
+.brand{font-weight:700;color:var(--title);font-size:18px}
+.top .btn{font-size:15px;padding:8px 12px}
+.intro{padding:14px 0 6px}.intro p{font-size:18px}
+/* guide tips: inline, never overlays */
+.coach{position:relative;margin:12px 0;padding:10px 12px;border:2px dashed var(--acc);border-radius:10px;background:var(--card);color:var(--ink);font-size:15px;line-height:1.45}
+.coach b{color:var(--acc)}
+.coach.up::before,.coach.down::after{content:"";position:absolute;left:26px;border:10px solid transparent}
+.coach.up::before{top:-12px;border-top:0;border-bottom-color:var(--acc)}
+.coach.down::after{bottom:-12px;border-bottom:0;border-top-color:var(--acc)}
+@media(min-width:600px){.coach.right::before{left:auto;right:30px}}
+html.guide-off .coach{display:none}
+/* pattern keys */
+.keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:8px}
+@media(min-width:640px){.keys{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.key{min-height:52px;padding:6px 8px;border-radius:10px;border:2px solid var(--ctrl)!important;background:var(--panel)!important;color:var(--ink)!important;font-size:15px;line-height:1.2;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center}
+.key small{font-size:13px;font-weight:700}
+.key[aria-pressed=true]{background:var(--acc)!important;border-color:var(--acc)!important;color:var(--onacc)!important;font-weight:700}
+/* stage = one presentation widget: page background, 1px outline */
+.stage{margin-top:12px;background:var(--page);border:1px solid var(--div);border-radius:14px;padding:14px}
+.about{margin-bottom:10px}.about h2{margin-bottom:.2em}.about p{color:var(--ink2);margin:0}
+.comp{border:1px solid var(--div);background:var(--panel);border-radius:8px;padding:8px 10px;font-size:15px;color:var(--ink)}
+.comp b{color:var(--acc)}
+.pw-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:6px 36px 10px 0;border-bottom:1px solid var(--div);margin-bottom:12px}
+.subj{font-weight:700;color:var(--title);font-size:18px}
+.thm{display:flex;align-items:center;gap:6px;color:var(--ink2);font-size:15px}
+.thm .btn{min-height:40px;padding:6px 12px;font-size:15px}
+/* cards and fields */
+.card{background:var(--card);color:var(--ink);border:1px solid var(--div);border-radius:12px;padding:14px}
+.card h3{color:var(--title)}
+.lbl{font-size:14px;color:var(--ink2);font-weight:700}
+.tk{color:var(--acc);text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.page-tk{color:var(--acc);text-decoration:underline;text-underline-offset:3px}
+.flab{font-weight:700;color:var(--ink2)}
+.eqi{white-space:nowrap;background:var(--panel);color:var(--ink);border:1px solid var(--div);border-radius:8px;padding:10px 12px;margin:0 0 .75em;font:20px/1.5 "Times New Roman",Georgia,serif;overflow-x:auto;text-align:center}
+.eqi i{font-style:italic}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15}
+.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+/* dots: one line, shrink evenly, max 30px */
+.dots{display:flex;flex-wrap:nowrap;gap:4px;margin:10px 0}
+.dot{flex:1 1 0;max-width:34px;min-height:44px;padding:0!important;border:0!important;background:transparent!important;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.dot span{display:flex;align-items:center;justify-content:center;width:100%;max-width:30px;aspect-ratio:1;border-radius:50%!important;border:2px solid var(--ctrl);background:var(--card);color:var(--ink);font-size:13px;font-weight:700}
+.dot[aria-current=step] span{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ctr{color:var(--ink2);font-size:15px;white-space:nowrap}
+/* slide deck: all slides share one grid cell, so height = tallest slide */
+.slides{display:grid}.slides>.card{grid-area:1/1}.slides>.card[aria-hidden=true]{visibility:hidden}
+/* rows (split, accordion) */
+.rowc{background:var(--card);border:1px solid var(--div);border-radius:10px;margin:8px 0}
+.rowh{width:100%;display:flex;gap:10px;align-items:flex-start;justify-content:space-between;min-height:48px;padding:10px 12px;background:transparent!important;border:0!important;color:var(--title)!important;text-align:left;cursor:pointer;font-size:17px}
+.rowh .rt{display:block;font-weight:700;color:var(--title)}
+.rowh .rn{color:var(--acc);font-weight:700;margin-right:6px}
+.rowh .rtk{display:block;font-size:15px;margin-top:3px;color:var(--acc);text-decoration:underline;text-underline-offset:3px;font-weight:400}
+.ind{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--acc);color:var(--acc);display:grid;place-items:center;font-size:20px;line-height:1}
+.rowb{padding:0 12px 6px}
+.panel{background:var(--panel);border:1px solid var(--ctrl);border-radius:12px;padding:10px 10px 4px;margin:8px 0}
+.plab{color:var(--acc);font-weight:700;font-size:16px}
+.bridge{text-align:center;color:var(--acc);font-weight:700;margin:6px 0}
+.bridge .ar{display:block;font-size:26px;line-height:1;color:var(--line)}
+.goal{text-align:center}
+.foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:10px}
+/* equation chain */
+.ebox{background:var(--card);border:1px solid var(--div);border-radius:10px}
+.ebox .rowh{flex-direction:column;align-items:stretch}
+.ebox .etop{display:flex;justify-content:space-between;gap:8px;align-items:center;width:100%}
+.ebox .el{font-size:15px;color:var(--ink2);font-weight:700}
+/* one wide equation may scroll inside its own inset */
+.ebox .eq{white-space:nowrap;font:21px/1.4 "Times New Roman",Georgia,serif;color:var(--title);text-align:center;width:100%;overflow-x:auto;padding:4px 0;font-weight:400}
+.link{display:flex;flex-direction:column;align-items:center;margin:2px 0}
+.link .vl{width:3px;height:18px;background:var(--line)}
+.link .cap{color:var(--acc);text-decoration:underline;text-underline-offset:3px;font-size:15px;text-align:center;padding:2px 8px}
+/* layered reveal */
+.uh{margin:8px 0}.uh .sn{color:var(--ink2);font-size:15px}.uh h3{margin:0}
+/* concept map */
+.map{position:relative;width:100%;max-width:560px;margin:4px auto;aspect-ratio:1/1.08}
+.map svg{position:absolute;top:0;left:0;width:100%;height:100%}
+.map line{stroke:var(--line);stroke-width:2;vector-effect:non-scaling-stroke}
+.map line.hot{stroke:var(--acc);stroke-width:4}
+.node{position:absolute;transform:translate(-50%,-50%);max-width:29%;min-height:44px;padding:5px 8px;border-radius:22px!important;border:2px solid var(--ctrl)!important;background:var(--card)!important;color:var(--title)!important;font-size:14px;line-height:1.15;cursor:pointer;font-weight:700}
+.node.core{border-color:var(--acc)!important;border-width:3px!important;max-width:34%}
+.node[aria-pressed=true]{background:var(--acc)!important;border-color:var(--acc)!important;color:var(--onacc)!important}
+.rel{list-style:none;padding:0;margin:0}
+.rel li{display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin:0 0 10px}
+/* step-by-step overview */
+.ov{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 10px;padding:0;list-style:none}
+.ov li{margin:0;font-size:14px;padding:3px 9px;border-radius:12px;border:1px solid var(--ctrl);color:var(--ink)}
+.ov li.cur{background:var(--acc);border-color:var(--acc);color:var(--onacc);font-weight:700}
+/* styled response / vertical scroller */
+.stack>.card{margin:0 0 10px}
+.vs{display:flex;flex-direction:column;height:min(460px,68vh);border:1px solid var(--div);border-radius:12px;background:var(--page);overflow:hidden}
+.vs .pw-head{padding:10px 40px 10px 12px;margin:0;flex:none}
+.vs-body{flex:1;overflow-y:auto;overscroll-behavior:auto;padding:10px}
+.vs-foot{flex:none;border-top:1px solid var(--div);padding:8px 12px;color:var(--ink2);font-size:14px;text-align:center}
+/* matrix */
+.sel{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 6px}
+.sel label{font-weight:700;color:var(--title)}
+.sel select{min-height:44px;font:inherit;font-size:16px;padding:6px 10px;border-radius:8px;border:2px solid var(--ctrl)!important;background:var(--card)!important;color:var(--ink)!important;max-width:100%}
+.mx{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}
+.mx th,.mx td{text-align:left;vertical-align:top;padding:9px 8px;border-bottom:1px solid var(--div);color:var(--ink)}
+.mx thead th{background:var(--card);color:var(--title)}
+.mx tbody th{width:38%;color:var(--title)}
+.mx .det td{background:var(--card)}
+.sdbtn{white-space:nowrap;margin-top:6px;min-height:40px;padding:4px 10px;font-size:14px}
+.ns{color:var(--ink2);font-style:italic}
+/* install */
+.install{margin:22px 0 30px;background:var(--card);border:2px solid var(--acc);border-radius:14px;padding:18px 16px}
+.install ol li{margin:.45em 0}
+.note{background:var(--panel);border:1px solid var(--div);border-radius:8px;padding:10px 12px}
+.msg{min-height:1.5em;font-weight:700;color:var(--acc);margin:8px 0}
+pre.prompt{white-space:pre-wrap;overflow-wrap:break-word;background:var(--page);color:var(--ink);border:1px solid var(--div);border-radius:8px;padding:12px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:8px 0 0}
+textarea.prompt{width:100%;min-height:220px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--page);color:var(--ink);border:2px solid var(--acc);border-radius:8px;padding:10px}
+footer{padding:0 0 40px;color:var(--ink2);font-size:14px}
+@media(max-width:400px){.ebox .eq{font-size:18px}.node{font-size:13px;padding:4px 7px}.wrap{padding:0 10px}.stage{padding:10px}.install{padding:16px 12px}.card{padding:12px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@supports not (aspect-ratio:1/1){.map{height:0;padding-bottom:108%}.map2{padding-bottom:150%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">Enhanced Chat Starter</div>
+    <div class="row">
+      <a class="btn" href="#install">Install</a>
+      <button class="btn" id="guideBtn" type="button" aria-pressed="true">Guide: On</button>
+    </div>
+  </header>
+  <div class="coach up right" id="coachHeader"><b>Guide:</b> “Guide: On/Off” shows or hides these tips; you can turn them back on anytime. “Install” jumps to the setup instructions.</div>
+
+  <section class="intro">
+    <h1>See Enhanced Chat, then add it to your Claude</h1>
+    <p>Enhanced Chat is a reusable Claude capability: ask for it, and Claude answers with an interactive presentation instead of a block of text.</p>
+    <p class="muted">Below are its eight presentation patterns. Most show the same content, the setup steps, so you can see how each pattern handles identical material. Try a few, then install it. This page is only a demonstration; it doesn’t connect to Claude.</p>
+  </section>
+
+  <div class="coach down" id="coachKeys"><b>Guide:</b> Pick any pattern. The highlighted key (marked “Showing”) is the one on screen. Your place in each pattern is kept when you switch.</div>
+  <nav class="keys" id="keys" aria-label="Presentation patterns"></nav>
+
+  <main class="stage" id="stage"></main>
+
+  <section class="install" id="install" aria-labelledby="instH">
+    <h2 id="instH">Install Enhanced Chat in your Claude account</h2>
+    <p class="note">This page can’t install anything. Copying the prompt only puts text on your clipboard. Claude builds the skill from it, and you make the final save yourself.</p>
+    <ol>
+      <li><strong>Use a computer</strong>, not a phone. Saving or uploading the skill is much easier there. You can use Enhanced Chat on your phone afterwards.</li>
+      <li><strong>Copy the setup prompt</strong> with the button below.</li>
+      <li><strong>Open Claude</strong> (claude.ai) and start a <strong>new conversation</strong>.</li>
+      <li><strong>Paste the prompt and send it.</strong></li>
+      <li><strong>Follow Claude’s instructions one at a time.</strong> Claude builds the skill, then either offers a button to save it or gives you a ZIP file to upload in your skills settings. Confirm each step before the next.</li>
+      <li><strong>Verify in a new conversation:</strong> ask “Enhanced Chat: which version are you?”, then ask for the short Interactive Accordion presentation about the planets. Check that it opens, the cards open and close, the theme toggle works, and nothing scrolls sideways.</li>
+    </ol>
+    <div class="row">
+      <button class="btn primary" id="copyBtn" type="button">Copy setup prompt</button>
+      <a class="btn" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a>
+      <button class="btn" id="selBtn" type="button">Show text to select</button>
+    </div>
+    <div class="coach up" id="coachCopy"><b>Guide:</b> “Copy setup prompt” copies the whole prompt. If your device blocks copying, use “Show text to select”, then press and hold (or Ctrl+C / Cmd+C) to copy it yourself.</div>
+    <p class="msg" id="copyMsg" role="status" aria-live="polite"></p>
+    <textarea class="prompt" id="promptText" readonly hidden aria-label="Setup prompt text">I would like you to help me set up a reusable capability called Enhanced Chat, and then use it.
+
+Enhanced Chat presents information as interactive visual presentations instead of ordinary text answers. Each presentation is a Claude artifact.
+
+### When to use Enhanced Chat
+
+Use it when I say "Enhanced Chat", when I name one of the eight presentation patterns below, or when I ask for an interactive presentation. Otherwise, answer normally.
+
+### Presentation patterns
+
+Support these eight patterns. I may request any of them by name. If I don't name one, choose the best fit for the subject and tell me which you chose and why, in one sentence.
+
+1. **Slide Deck** — One unit at a time, full size, with dots, Back and Next; for reading or narration.
+2. **Two-Phase Split** — For an argument that divides into two phases (for example building something, then proving its properties): both phases shown as panels of expandable rows, so the reader sees the halves before the details.
+3. **Interactive Accordion** — A compact overview of expandable cards, each showing its title and key point, with independent access to the full detail of any one.
+4. **Interactive Concept Map** — Explore the subject through its concepts and their stated relationships; selecting a concept shows its explanation below the map.
+5. **Step-by-Step Explorer** — An ordered exposition revealed one step at a time, with progress always visible and Back, Reveal Next and Restart controls.
+6. **Styled Response** — The whole exposition laid out at once as designed cards, with no interaction needed.
+7. **Vertical Scroller** — The Styled Response's cards inside a fixed-height panel that scrolls inside itself, so a long exposition takes a constant amount of space.
+8. **Interactive Comparative Matrix** — Several comparable items examined one shared attribute at a time, chosen with a selector, with every item's full details still reachable.
+
+Use a pattern only when the material suits it: Concept Map needs real relationships, and Comparative Matrix needs genuinely comparable items. If I ask for one that doesn't fit, say so and suggest one that does. Never invent content to make a pattern fit.
+
+### How to build each presentation
+
+- Build each presentation as **one self-contained HTML page artifact** — not a Slides deck or a document.
+- Make it visually attractive, interactive and easy to navigate. Adapt the design to the subject.
+- Support phones and desktop computers. **No horizontal scrolling on phones.**
+- Ensure excellent text contrast and readability.
+- Include a clearly labeled **Theme: Dark / Light** toggle. Dark is the default.
+
+**Dark theme (default, navy and gold):**
+page #0C192D · panels #142745 · cards #263E5C · main text #F7F4ED · secondary text #C9D5E5 · titles #FFFFFF · accent and highlights gold #F0CD79 · diagram lines pale teal #8CDDD3 · dividers #536A84 · text on gold buttons #142745
+
+**Light theme:**
+page #F1EEE6 · panels #FAF8F3 · cards #FFFFFF · main text #1B2A3F · secondary text #4A5A6E · titles #142745 · accent deep teal #0E6E66 · diagram lines #2F5D8A · dividers #D6D0C2 · text on teal buttons #FFFFFF
+
+Diagrams should follow the theme too.
+
+### Guided Mode
+
+Where it helps, include an optional Guided Mode that introduces the controls through short contextual explanations, arrows and visual cues. It must be easy to turn off and to turn back on (for example, a "?" or "Guide" button). Remember my choice if the page can; if it can't, default to off after the first time.
+
+### Setting up Enhanced Chat
+
+Please turn these instructions into a reusable Claude skill. Its internal name should be `enhanced-chat` and its display name "Enhanced Chat". Write the skill's description so that it activates as described under "When to use Enhanced Chat". Include a version number and date (start with 1.0) in the skill.
+
+About me: I'm a former COBOL programmer who stepped away from software development about ten years ago. I understand programming concepts but not modern development tools.
+
+Please:
+
+- Take responsibility for creating and packaging the skill, using the simplest reliable method your current capabilities allow.
+- If you can offer me a button to save the skill directly, do that. Otherwise, give me the skill as a ZIP file (with the enhanced-chat folder at the top level of the ZIP) and walk me through uploading it.
+- Tell me to do the installation on a computer, not a phone.
+- Give me **one instruction at a time** when I need to act, and wait for me to confirm before the next.
+- Avoid unnecessary technical infrastructure.
+- If I already have an Enhanced Chat skill, tell me its version and help me replace it rather than adding a second copy.
+
+### Verifying the installation
+
+Walk me through these checks, one at a time:
+
+1. Have me open a **new** conversation and type: "Enhanced Chat: which version are you?" Confirm the answer matches the version you created.
+2. In that same new conversation, have me type: "Enhanced Chat: make a short Interactive Accordion presentation about the planets of the solar system." Then have me confirm that:
+   - it opens as an interactive presentation, not plain text;
+   - the cards open and close when clicked;
+   - the Theme: Dark / Light toggle works;
+   - it is readable without sideways scrolling (on a phone too, if I have one handy).
+3. If anything fails, help me fix it, one step at a time.
+
+### After installation
+
+- Help me create my first Enhanced Chat presentation on a subject of my choosing.
+- As we use it, help me maintain and improve the skill. Whenever we change it, raise the version number, give me the complete updated skill, and walk me through replacing the old one, one step at a time.</textarea>
+    <p style="margin-top:14px"><button class="btn" id="viewBtn" type="button" aria-expanded="false" aria-controls="promptView">Read the full prompt</button></p>
+    <pre class="prompt" id="promptView" hidden></pre>
+    <p class="muted" style="margin-top:12px">If the “Open Claude” button doesn’t open, type <strong>claude.ai</strong> into your browser.</p>
+  </section>
+  <footer>Enhanced Chat Starter · demonstration page · nothing you do here is sent anywhere.</footer>
+</div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const root=document.documentElement;
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const coach=(t,dir='down')=>`<div class="coach ${dir}"><b>Guide:</b> ${t}</div>`;
+
+/* ---------- content: the setup steps (objective = unit 0) ---------- */
+const SETUP={title:'Add Enhanced Chat to your Claude',units:[
+{n:0,t:'Add Enhanced Chat to your Claude',short:'Goal',tk:'One prompt, one save, two checks.',ex:'Enhanced Chat is a skill: a package of instructions stored in your Claude account. Once it is saved, asking for “Enhanced Chat” in any new conversation produces an interactive presentation instead of plain text.',note:'Copying the prompt by itself installs nothing. Claude builds the skill; you make the final save.'},
+{n:1,t:'Use a computer',ml:'Computer',tk:'Install on a computer, not a phone.',ex:'Saving or uploading the skill is far easier with a mouse and a normal browser window.',det:'Once it is installed, Enhanced Chat works on your phone too, in any new conversation.'},
+{n:2,t:'Copy the prompt',ml:'Copy prompt',tk:'The prompt carries everything Claude needs.',ex:'Use “Copy setup prompt” in the Install section of this page. It holds the eight patterns, the colors, Guided Mode, and the installation and verification steps.',note:'If copying is blocked, use “Show text to select” and copy it by hand.'},
+{n:3,t:'New conversation',ml:'New chat',tk:'Paste the prompt into a new conversation and send it.',ex:'Open claude.ai, start a new conversation, paste the prompt, and send it. Claude reads it and builds the skill.'},
+{n:4,t:'Save the skill',ml:'Save skill',tk:'The final save is yours.',ex:'Claude either offers a button to save the skill directly, or gives you a ZIP file and walks you through uploading it in your skills settings, one instruction at a time.',det:'If you already have an older Enhanced Chat, Claude helps you replace it instead of adding a second copy.',note:'The ZIP must have the enhanced-chat folder at its top level; Claude packages it that way.'},
+{n:5,t:'Check the version',ml:'Check version',tk:'First, ask which version you have.',ex:'Skills load when a conversation starts, so open a new one and type: “Enhanced Chat: which version are you?” The answer should match the version Claude created (1.0 the first time).'},
+{n:6,t:'Test presentation',ml:'Test it',tk:'Then prove it works with a real presentation.',ex:'In that same conversation, type: “Enhanced Chat: make a short Interactive Accordion presentation about the planets of the solar system.”',det:'Check that it opens as an interactive page, the cards open and close, the Dark/Light toggle works, and nothing scrolls sideways.'},
+{n:7,t:'Use and improve',ml:'Improve',tk:'Every improvement is a new version.',ex:'Ask for Enhanced Chat whenever a subject deserves more than paragraphs. When you want a change, tell Claude: it raises the version number, gives you the complete updated skill, and walks you through replacing the old one.'}
+],
+/* stated relationships (used by the Concept Map) */
+rels:[[0,'is achieved by',4],[0,'is confirmed by',6],[1,'makes easier',4],[2,'supplies the instructions for',4],[3,'is where Claude prepares',4],[5,'checks the version of',4],[6,'tests the patterns in',4],[7,'replaces, as a new version,',4],[5,'reports the number raised by',7]],
+/* stated phase division (used by the Two-Phase Split) */
+split:{first2:5,l1:'Install',l2:'Verify and use'}
+};
+
+/* ---------- companion content: the eight patterns compared (Comparative Matrix) ---------- */
+const ATTRS=[['shows','What the reader sees'],['action','Main control'],['start','Starting state'],['needs','Content it needs']];
+const CMP={title:'The eight patterns, compared',units:[
+{t:'Slide Deck',shows:'One unit at a time, full size',action:'Back, Next and numbered dots',start:'The first unit',needs:'Any ordered units',more:'The Step-by-Step Explorer is the fuller version, with a Restart button and an optional overview.'},
+{t:'Two-Phase Split',shows:'A goal card, then two phase panels of rows',action:'Tap a row to expand it',start:'All rows collapsed',needs:'A stated division into two phases',more:'Uses the same rows as the Accordion, grouped into phases.'},
+{t:'Interactive Accordion',shows:'Every unit as a card with its title and takeaway',action:'Tap a card; Reveal next; Reset',start:'All cards collapsed',needs:'Any units',more:'Any card can be opened directly, independently of the others.'},
+{t:'Interactive Concept Map',shows:'Concepts as nodes with their stated links',action:'Tap a node',start:'The first node selected, its details shown',needs:'Stated relationships',more:'Sequence alone is not a relationship; ordered patterns show sequence.'},
+{t:'Step-by-Step Explorer',shows:'One step at a time with progress and an overview',action:'Back, Reveal next, Restart',start:'The first step (the objective)',needs:'A real progression',more:'Back is disabled at the first step and Reveal next at the last.'},
+{t:'Styled Response',shows:'Everything at once, as cards',action:'None besides the theme',start:'Everything visible',needs:'Any units',more:'No inner scroll area; the page grows with the content.'},
+{t:'Vertical Scroller',shows:'The Styled Response’s cards in a fixed-height panel',action:'Scroll inside the panel',start:'The top of the panel',needs:'Long expositions',more:'If a surface cannot scroll inside a fixed area, use the Styled Response instead.'},
+{t:'Interactive Comparative Matrix',shows:'All items, one shared attribute at a time',action:'An attribute selector',start:'The first attribute',needs:'Comparable items with shared attributes',more:'A missing value is shown as “Not specified in source”.'}
+]};
+
+const PATS=[
+{id:'slide',key:'Slide Deck',name:'Slide Deck',intent:'One unit at a time, full size, for reading or narration.'},
+{id:'split',key:'Two-Phase Split',name:'Two-Phase Split',intent:'An argument that divides into two phases, so you see the halves before the details.'},
+{id:'acc',key:'Accordion',name:'Interactive Accordion',intent:'A compact overview with independent access to the full detail of any unit.'},
+{id:'map',key:'Concept Map',name:'Interactive Concept Map',intent:'Explore the subject through its concepts and their relationships, each explanation a tap away.'},
+{id:'sbs',key:'Step-by-Step',name:'Step-by-Step Explorer',intent:'An ordered exposition revealed one unit at a time, with progress always visible.'},
+{id:'styled',key:'Styled Response',name:'Styled Response',intent:'The whole exposition laid out at once, with no interaction needed.'},
+{id:'vs',key:'Vertical Scroller',name:'Vertical Scroller',intent:'The Styled Response’s cards inside a fixed rectangle, so a long exposition takes a constant amount of space.'},
+{id:'mtx',key:'Comparative Matrix',name:'Interactive Comparative Matrix',intent:'Several comparable items examined through one shared attribute at a time.'}
+];
+const PBY=Object.fromEntries(PATS.map(p=>[p.id,p]));
+const U=SETUP.units, N=U.length;
+
+const S={pat:'slide',slide:0,split:new Set(),goal:false,acc:new Set(),map:0,sbs:0,mx:{a:'shows',open:new Set()}};
+const sv=store.get('ec.pat');if(sv&&PBY[sv])S.pat=sv;
+let theme=store.get('ec.theme')==='light'?'light':'dark';
+
+/* ---------- shared pieces ---------- */
+const head=title=>`<div class="pw-head"><div class="subj">${title}</div><div class="thm" role="group" aria-label="Theme"><span>Theme:</span><button class="btn" type="button" data-act="theme" data-v="dark" aria-pressed="${theme==='dark'}">Dark</button><button class="btn" type="button" data-act="theme" data-v="light" aria-pressed="${theme==='light'}">Light</button></div></div>`;
+/* fields in fixed order: takeaway, explanation, equation, detail, note */
+function layers(u){const L=[];if(u.tk)L.push(['tk',`<p class="tk">${u.tk}</p>`]);if(u.ex)L.push(['ex',`<p>${u.ex}</p>`]);if(u.eq)L.push(['eq',`<div class="eqi">${u.eq}</div>`]);if(u.det)L.push(['det',`<p><span class="flab">Detail:</span> ${u.det}</p>`]);if(u.note)L.push(['note',`<p><span class="flab">Note:</span> ${u.note}</p>`]);return L}
+const fields=(u,skip=[])=>layers(u).filter(l=>!skip.includes(l[0])).map(l=>l[1]).join('');
+const dots=(cur,act)=>`<div class="dots" role="group" aria-label="Units">${U.map((u,i)=>`<button class="dot" type="button" data-act="${act}" data-i="${i}" aria-label="Unit ${u.n}: ${u.t}" ${i===cur?'aria-current="step"':''}><span>${u.n}</span></button>`).join('')}</div>`;
+const companion=t=>`<p class="comp"><b>Companion example.</b> ${t}</p>`;
+
+/* ---------- the eight patterns ---------- */
+const R={};
+R.slide=()=>{const c=S.slide;
+ return coach('Use Back and Next, or tap a numbered dot to jump to that unit. The slide keeps one height, so the controls never move.')+head(SETUP.title)+
+ `<div class="slides">${U.map((u,i)=>`<div class="card" aria-hidden="${i!==c}"><div class="lbl">Step ${u.n}</div><h3>${u.t}</h3>${fields(u)}</div>`).join('')}</div>`+
+ dots(c,'sl-go')+`<div class="nav"><button class="btn" type="button" id="sl-back" data-act="sl-back" ${c===0?'disabled':''}>Back</button><span class="ctr">${c+1} of ${N}</span><button class="btn" type="button" id="sl-next" data-act="sl-next" ${c===N-1?'disabled':''}>Next</button></div>`};
+
+const rowCard=(u,open,act,showTk)=>`<div class="rowc"><button class="rowh" type="button" id="${act}-${u.n}" data-act="${act}" data-n="${u.n}" aria-expanded="${open}"><span><span class="rt"><span class="rn">${u.n}</span>${u.t}</span>${showTk?`<span class="rtk">${u.tk}</span>`:''}</span><span class="ind" aria-hidden="true">${open?'−':'+'}</span></button>${open?`<div class="rowb">${fields(u,showTk?['tk']:[])}</div>`:''}</div>`;
+R.split=()=>{const o=U[0],sp=SETUP.split,rows=U.slice(1),p1=rows.filter(u=>u.n<sp.first2),p2=rows.filter(u=>u.n>=sp.first2),open=S.split.size,all=open===rows.length;
+ return coach('Each phase lists its steps. Tap a row to open it; “Expand all” opens every row. “Goal details” shows the rest of the goal.')+head(SETUP.title)+
+ `<div class="card goal"><div class="lbl">${o.t}</div><p class="tk">${o.tk}</p><button class="btn" type="button" id="goalBtn" data-act="goal" aria-expanded="${S.goal}">Goal details</button>${S.goal?`<div style="text-align:left;margin-top:10px">${fields(o,['tk'])}</div>`:''}</div>
+ <div class="panel"><div class="plab">Phase 1 · ${sp.l1}</div>${p1.map(u=>rowCard(u,S.split.has(u.n),'sp',false)).join('')}</div>
+ <div class="bridge"><span class="ar" aria-hidden="true">↓</span>${U.find(u=>u.n===sp.first2).t}</div>
+ <div class="panel"><div class="plab">Phase 2 · ${sp.l2}</div>${p2.map(u=>rowCard(u,S.split.has(u.n),'sp',false)).join('')}</div>
+ <div class="foot"><button class="btn" type="button" id="sp-all" data-act="sp-all">${all?'Collapse all':'Expand all'}</button><span class="ctr">${open} of ${rows.length} open</span></div>`};
+
+R.acc=()=>{const open=S.acc.size;
+ return coach('Every card shows its title and key point. Tap a card to open it; several can be open at once. “Reveal next” opens the next closed card; “Reset” closes them all.')+head(SETUP.title)+
+ U.map(u=>rowCard(u,S.acc.has(u.n),'ac',true)).join('')+
+ `<div class="foot"><div class="row"><button class="btn primary" type="button" id="ac-next" data-act="ac-next" ${open===N?'disabled':''}>Reveal next</button><button class="btn" type="button" id="ac-reset" data-act="ac-reset">Reset</button></div><span class="ctr">${open} of ${N} open</span></div>`};
+
+/* map node positions: goal in the centre, the rest on a ring */
+const MPOS=(()=>{const p={0:[50,50]},ring=U.slice(1);ring.forEach((u,j)=>{const a=-Math.PI/2+j*2*Math.PI/ring.length;p[u.n]=[50+35*Math.cos(a),50+39*Math.sin(a)]});return p})();
+R.map=()=>{const sel=S.map,P=MPOS,tt=n=>U.find(u=>u.n===n);
+ const lines=SETUP.rels.map(([a,,b])=>`<line x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}" class="${a===sel||b===sel?'hot':''}"/>`).join('');
+ const nodes=U.map(u=>`<button type="button" class="node${u.n===0?' core':''}" id="mn-${u.n}" data-act="map" data-n="${u.n}" aria-pressed="${sel===u.n}" aria-label="${u.t}" style="left:${P[u.n][0]}%;top:${P[u.n][1]}%">${u.short||u.ml||u.t}</button>`).join('');
+ const u=tt(sel),rel=SETUP.rels.filter(([a,,b])=>a===sel||b===sel).map(([a,r,b])=>{const o=a===sel?b:a;return `<li><span class="muted">${tt(a).short||tt(a).t} — ${r} — ${tt(b).short||tt(b).t}</span><button class="btn" type="button" data-act="map" data-n="${o}">Go to ${tt(o).short||tt(o).t}</button></li>`}).join('');
+ return coach('Tap any concept on the map. Its explanation and its stated relationships appear below; tap a relationship to move along it.')+head(SETUP.title)+
+ `<div class="map" role="group" aria-label="Concept map"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${lines}</svg>${nodes}</div>
+ <div class="card" id="mapDet"><div class="lbl">Step ${u.n}</div><h3>${u.t}</h3>${fields(u)}${rel?`<h4 style="font-size:16px;margin:12px 0 6px">Relationships</h4><ul class="rel">${rel}</ul>`:''}</div>`};
+
+R.sbs=()=>{const c=S.sbs,u=U[c];
+ return coach('“Reveal next” moves forward one step, “Back” returns one, and “Restart” goes back to the goal. The dots and the overview show where you are.')+head(SETUP.title)+
+ dots(c,'sb-go')+`<ol class="ov" aria-label="Overview">${U.map((x,i)=>`<li class="${i===c?'cur':''}">${x.short||x.t}</li>`).join('')}</ol>
+ <div class="card"><div class="lbl">Step ${u.n}</div><h3>${u.t}</h3>${fields(u)}</div>
+ <div class="nav" style="margin-top:10px"><div class="row"><button class="btn" type="button" id="sb-back" data-act="sb-back" ${c===0?'disabled':''}>Back</button><button class="btn primary" type="button" id="sb-next" data-act="sb-next" ${c===N-1?'disabled':''}>Reveal next</button><button class="btn" type="button" id="sb-re" data-act="sb-re">Restart</button></div><span class="ctr">${c+1} of ${N}</span></div>`};
+
+const cards=()=>U.map(u=>`<div class="card"><div class="lbl">${u.n===0?'Goal':'Step '+u.n}</div><h3>${u.t}</h3>${fields(u)}</div>`).join('');
+R.styled=()=>coach('Nothing to click here except the theme: the whole exposition is laid out at once. Just read down.')+head(SETUP.title)+`<div class="stack">${cards()}</div>`;
+R.vs=()=>coach('The panel stays the same size. Scroll inside it to read; at the top or bottom, the page scrolls as usual.')+
+ `<div class="vs">${head(SETUP.title)}<div class="vs-body stack" id="vsBody" tabindex="0" aria-label="Scrolling content">${cards()}</div><div class="vs-foot">Scroll inside the panel</div></div>`;
+
+R.mtx=()=>{const a=S.mx.a,lab=ATTRS.find(x=>x[0]===a)[1];
+ return companion('The setup steps aren’t comparable items, so this pattern compares the eight patterns themselves, using the Enhanced Chat pattern specification.')+
+ coach('Choose what to compare by. Every row updates together. “Source details” on a row shows everything else about that pattern; “Reset” returns to the first attribute.')+head(CMP.title)+
+ `<div class="sel"><label for="mxSel">Compare by:</label><select id="mxSel">${ATTRS.map(([k,l])=>`<option value="${k}" ${k===a?'selected':''}>${l}</option>`).join('')}</select><button class="btn" type="button" id="mx-reset" data-act="mx-reset">Reset</button></div>
+ <table class="mx"><thead><tr><th scope="col">Pattern</th><th scope="col">${lab}</th></tr></thead><tbody>${CMP.units.map((u,i)=>{const o=S.mx.open.has(i);const val=u[a]?u[a]:'<span class="ns">Not specified in source</span>';
+ return `<tr><th scope="row">${u.t}<br><button class="btn sdbtn" type="button" id="mx-d-${i}" data-act="mx-d" data-i="${i}" aria-expanded="${o}">${o?'Hide details':'Source details'}</button></th><td>${val}</td></tr>`+
+ (o?`<tr class="det"><td colspan="2">${ATTRS.map(([k,l])=>`<p><span class="flab">${l}:</span> ${u[k]||'<span class="ns">Not specified in source</span>'}</p>`).join('')}<p><span class="flab">Note:</span> ${u.more}</p></td></tr>`:'')}).join('')}</tbody></table>`};
+
+/* ---------- shell ---------- */
+const keysEl=$('#keys'),stage=$('#stage');
+function renderKeys(){keysEl.innerHTML=PATS.map(p=>`<button class="key" type="button" id="k-${p.id}" data-key="${p.id}" aria-pressed="${p.id===S.pat}" aria-label="${p.name}${p.id===S.pat?' (showing)':''}">${p.key}${p.id===S.pat?'<small>Showing</small>':''}</button>`).join('')}
+function render(focusId){
+ const p=PBY[S.pat];
+ stage.innerHTML=`<div class="about"><h2>${p.name}</h2><p>${p.intent}</p></div>${R[p.id]()}<p style="margin:16px 0 0;padding-top:12px;border-top:1px solid var(--div)"><a href="#install">Ready to install Enhanced Chat? Go to the setup steps</a></p>`;
+ if(focusId){const f=document.getElementById(focusId);if(f&&!f.disabled)f.focus({preventScroll:true})}
+}
+function setPat(id){S.pat=id;store.set('ec.pat',id);renderKeys();render()}
+keysEl.addEventListener('click',e=>{const b=e.target.closest('[data-key]');if(!b)return;setPat(b.dataset.key);const k=document.getElementById('k-'+b.dataset.key);if(k)k.focus({preventScroll:true})});
+
+function applyTheme(t){theme=t;root.setAttribute('data-ec',t);store.set('ec.theme',t);document.querySelectorAll('[data-act=theme]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===t)))}
+const tog=(set,v)=>set.has(v)?set.delete(v):set.add(v);
+stage.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]');if(!b||b.disabled)return;
+ const a=b.dataset.act,i=+b.dataset.i,n=+b.dataset.n;let f=b.id;
+ if(a==='theme'){applyTheme(b.dataset.v);return}
+ else if(a==='sl-go')S.slide=i;
+ else if(a==='sl-back'){S.slide=Math.max(0,S.slide-1);if(!S.slide)f='sl-next'}
+ else if(a==='sl-next'){S.slide=Math.min(N-1,S.slide+1);if(S.slide===N-1)f='sl-back'}
+ else if(a==='goal')S.goal=!S.goal;
+ else if(a==='sp')tog(S.split,n);
+ else if(a==='sp-all'){const rows=U.slice(1);if(S.split.size===rows.length)S.split.clear();else rows.forEach(u=>S.split.add(u.n))}
+ else if(a==='ac')tog(S.acc,n);
+ else if(a==='ac-next'){const u=U.find(u=>!S.acc.has(u.n));if(u)S.acc.add(u.n);if(S.acc.size===N)f='ac-reset'}
+ else if(a==='ac-reset')S.acc.clear();
+ else if(a==='map'){S.map=n;f='mn-'+n}
+ else if(a==='sb-go')S.sbs=i;
+ else if(a==='sb-back'){S.sbs=Math.max(0,S.sbs-1);if(!S.sbs)f='sb-next'}
+ else if(a==='sb-next'){S.sbs=Math.min(N-1,S.sbs+1);if(S.sbs===N-1)f='sb-back'}
+ else if(a==='sb-re'){S.sbs=0}
+ else if(a==='mx-d')tog(S.mx.open,i);
+ else if(a==='mx-reset'){S.mx.a=ATTRS[0][0];S.mx.open.clear()}
+ else return;
+ render(f);
+});
+stage.addEventListener('change',e=>{if(e.target.id==='mxSel'){S.mx.a=e.target.value;render('mxSel')}});
+
+/* guide */
+const guideBtn=$('#guideBtn');
+function applyGuide(on){root.classList.toggle('guide-off',!on);guideBtn.textContent='Guide: '+(on?'On':'Off');guideBtn.setAttribute('aria-pressed',String(on))}
+let guide=store.get('ec.guide')!=='off';
+root.setAttribute('data-ec',theme);applyGuide(guide);
+guideBtn.addEventListener('click',()=>{guide=!guide;store.set('ec.guide',guide?'on':'off');applyGuide(guide)});
+
+/* prompt copy */
+const ta=$('#promptText'),msg=$('#copyMsg'),view=$('#promptView'),viewBtn=$('#viewBtn');
+const PROMPT=ta.value;
+view.textContent=PROMPT;
+function showSelect(note){ta.hidden=false;ta.focus({preventScroll:true});ta.select();try{ta.setSelectionRange(0,PROMPT.length)}catch(e){}ta.scrollIntoView({block:'nearest'});msg.textContent=note}
+const OK='Copied. Now open a new Claude conversation on a computer and paste it.';
+$('#copyBtn').addEventListener('click',async()=>{
+ try{if(!navigator.clipboard||!navigator.clipboard.writeText)throw new Error('no clipboard');await navigator.clipboard.writeText(PROMPT);msg.textContent=OK}
+ catch(err){let ok=false;try{ta.hidden=false;ta.select();ok=document.execCommand&&document.execCommand('copy')}catch(e){}
+  showSelect(ok?OK:'Copying was blocked on this device. The prompt is selected below: press and hold it and choose Copy (or press Ctrl+C / Cmd+C).')}
+});
+$('#selBtn').addEventListener('click',()=>showSelect('The prompt is selected below. Press and hold and choose Copy, or press Ctrl+C / Cmd+C.'));
+viewBtn.addEventListener('click',()=>{const o=view.hidden;view.hidden=!o;viewBtn.setAttribute('aria-expanded',String(o));viewBtn.textContent=o?'Hide the full prompt':'Read the full prompt'});
+
+renderKeys();render();
+}
+</script>
+</body>
+</html>
