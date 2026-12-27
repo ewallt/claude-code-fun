@@ -28,7 +28,7 @@ Tom's claude.ai artifacts don't open on his older iPhone: every browser shows an
 
 | Link | Tag | What it is |
 |---|---|---|
-| https://ewallt.github.io/claude-code-fun/artifacts/ | for anyone | Theology collection: 20 finished pieces, including the "God Never Forces Faith" series and the five infographics from the theology hub, plus a Better Than That tab (`#better`) |
+| https://ewallt.github.io/claude-code-fun/artifacts/ | for anyone | Theology collection: 20 finished pieces, including the "God Never Forces Faith" series and the five infographics from the theology hub, plus Better Than That (`#better`) and Non-Arbitrary (`#non-arbitrary`) study tabs |
 | https://ewallt.github.io/claude-code-fun/theology/ | for anyone | Theology showcase hub (Good Samaritan, He Emptied Himself, Love Your Enemies, One Fire, Woman at the Well) |
 | https://ewallt.github.io/claude-code-fun/artifacts/mark/ | for Mark | Mark's list page, three tabs: Guides (Claude basics, Enhanced Chat, Fiverr voice-over) and Theology (the same 20 pieces as the theology collection; when that list changes, update this tab too). Also a Better Than That tab, same as the theology collection's. Add `#theology` or `#better` to open on that tab |
 
