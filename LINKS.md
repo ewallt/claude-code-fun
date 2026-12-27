@@ -28,7 +28,7 @@ Tom's claude.ai artifacts don't open on his older iPhone: every browser shows an
 
 | Link | Tag | What it is |
 |---|---|---|
-| https://ewallt.github.io/claude-code-fun/artifacts/ | for anyone | Theology collection: 14 finished pieces, including the "God Never Forces Faith" series |
+| https://ewallt.github.io/claude-code-fun/artifacts/ | for anyone | Theology collection: 15 finished pieces, including the "God Never Forces Faith" series |
 | https://ewallt.github.io/claude-code-fun/theology/ | for anyone | Theology showcase hub (Good Samaritan, He Emptied Himself, Love Your Enemies, One Fire, Woman at the Well) |
 
 ## Individual pages
@@ -41,6 +41,7 @@ All are under `https://ewallt.github.io/claude-code-fun/artifacts/`. The last co
 | luke-23-43/ | for anyone | Luke 23:43 X Post: the comma question as one infographic | d37341ae-d393-4fc8-a1b1-cfec3cc76d32 |
 | acts-4-28/ | for anyone | Acts 4:28 Reconsidered: not a settled verse | 649bcf6f-ca4c-41de-b411-42e49cbfaec7 |
 | two-debts/ | for anyone | Two Debts: from the debt of sin to the debt of gratitude | 4f488d14-901f-4565-a09c-8c2f725b4aec |
+| tonstad-paul-john/ | for anyone | Paul and John through Tonstad: two-tab thematic maps (Romans, Revelation) | built from ai-hub `resources/theology/tonstad-paul-john/tonstad-paul-john.xml` (rendering spec: presentation.md beside it) |
 | another-bible-code/ | for anyone | Another Bible Code: God's wrath as withdrawal (M. M. Campbell) | f69fdf2a-fbc3-4394-bee9-3083a4e17696 |
 | risk-of-failure/ | for anyone | The Risk of Failure: Ellen White on God taking a risk | c1e36b91-072e-4cdf-904b-ac1fde991ae2 |
 | cross-perspectives/ | for anyone | Cross Perspectives: Aulén, Girard, Moltmann, Boyd, Maxwell | b814f949-49b2-4be5-b2ba-4ef5a98af4de |
