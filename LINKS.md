@@ -30,6 +30,7 @@ Tom's claude.ai artifacts don't open on his older iPhone: every browser shows an
 |---|---|---|
 | https://ewallt.github.io/claude-code-fun/artifacts/ | for anyone | Theology collection: 15 finished pieces, including the "God Never Forces Faith" series |
 | https://ewallt.github.io/claude-code-fun/theology/ | for anyone | Theology showcase hub (Good Samaritan, He Emptied Himself, Love Your Enemies, One Fire, Woman at the Well) |
+| https://ewallt.github.io/claude-code-fun/artifacts/mark/ | for Mark | Mark's list page: three guides (Claude basics, Enhanced Chat, Fiverr voice-over) |
 
 ## Individual pages
 
@@ -55,7 +56,13 @@ All are under `https://ewallt.github.io/claude-code-fun/artifacts/`. The last co
 
 ## For Mark
 
-(None yet.)
+List page: https://ewallt.github.io/claude-code-fun/artifacts/mark/. Pages are under `https://ewallt.github.io/claude-code-fun/artifacts/`.
+
+| Path | Tag | Title and summary | Original artifact |
+|---|---|---|---|
+| getting-comfortable-with-claude/ | for Mark | Getting Comfortable with Claude: a practical reference for Claude in a web browser | 96750000-7060-4218-add5-29b7a608c7d0 |
+| enhanced-chat-starter/ | for Mark | Enhanced Chat Starter: the eight presentation patterns and the setup prompt | 42ef5e3f-761d-4985-941f-9a0c86744174 |
+| first-fiverr-gig/ | for Mark | Your First Fiverr Gig: a guide to voice-over work on Fiverr | 2dd5822b-6669-4e3c-935b-04dade6f350d |
 
 ## For Tom
 
