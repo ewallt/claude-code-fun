@@ -13,19 +13,75 @@
   a.card{display:block;background:#12264A;border:1px solid #2A4270;border-radius:12px;padding:14px 16px;margin:0 0 10px;text-decoration:none}
   a.card b{display:block;color:#F2EBD9;font-weight:500;font-size:19px}
   a.card span{color:#A9B3C6;font-size:14px}
+  .tabs{margin:0 0 8px;font-size:0}
+  .tabs[hidden]{display:none}
+  .tabs button{width:50%;box-sizing:border-box;margin:0;padding:12px 8px;font:600 16px -apple-system,Helvetica,Arial,sans-serif;color:#C7CEDB;background:#12264A;border:1px solid #2A4270;border-radius:12px 0 0 12px;-webkit-appearance:none;appearance:none;cursor:pointer}
+  .tabs button+button{border-left:0;border-radius:0 12px 12px 0}
+  .tabs button[aria-selected=true]{background:#EFCE83;color:#0B1A33;border-color:#EFCE83}
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>For Mark</h1>
-  <p class="sub">Three guides from Tom, readable on any device.</p>
+  <p class="sub">Guides and theology pieces from Tom, readable on any device.</p>
 
+  <div class="tabs" id="tabs" role="tablist" hidden>
+    <button type="button" role="tab" id="tab-guides" aria-controls="guides">Guides</button>
+    <button type="button" role="tab" id="tab-theology" aria-controls="theology">Theology</button>
+  </div>
+
+  <div id="guides" role="tabpanel" aria-labelledby="tab-guides">
   <h2>Claude</h2>
   <a class="card" href="../getting-comfortable-with-claude/"><b>Getting Comfortable with Claude</b><span>A practical reference for Claude in your browser: what it does and where to find it.</span></a>
   <a class="card" href="../enhanced-chat-starter/"><b>Enhanced Chat Starter</b><span>See the eight presentation patterns, then add them to your Claude.</span></a>
 
   <h2>Voice-over</h2>
   <a class="card" href="../first-fiverr-gig/"><b>Your First Fiverr Gig</b><span>Turn the voice you already have into a Fiverr gig.</span></a>
+  </div>
+
+  <div id="theology" role="tabpanel" aria-labelledby="tab-theology">
+  <h2>Studies</h2>
+  <a class="card" href="../significance-of-a-comma/"><b>The Significance of a Comma</b><span>Luke 23:43 and the case for "I tell you today."</span></a>
+  <a class="card" href="../acts-4-28/"><b>Acts 4:28 Reconsidered</b><span>Not a settled verse.</span></a>
+  <a class="card" href="../two-debts/"><b>Two Debts</b><span>From the debt of sin to the debt of gratitude.</span></a>
+  <a class="card" href="../luke-23-43/"><b>Luke 23:43 X Post</b><span>The comma question as a single infographic.</span></a>
+  <a class="card" href="../tonstad-paul-john/"><b>Paul and John through Tonstad</b><span>God’s character in cosmic conflict: two thematic maps, Romans and Revelation.</span></a>
+  <a class="card" href="../another-bible-code/"><b>Another Bible Code</b><span>God's wrath as withdrawal, following Marilyn Campbell.</span></a>
+  <a class="card" href="../risk-of-failure/"><b>The Risk of Failure</b><span>A Calvinist asks where Scripture speaks of God taking a risk.</span></a>
+  <a class="card" href="../cross-perspectives/"><b>Cross Perspectives</b><span>Five voices on the cross: Aulén, Girard, Moltmann, Boyd, Maxwell.</span></a>
+  <a class="card" href="../samaritan-two-tabs/"><b>Samaritan Two Tabs</b><span>Luke 10 as a portrait of Christ: the parable and the Saviour.</span></a>
+
+  <h2>God Never Forces Faith</h2>
+  <a class="card" href="../god-never-forces-faith/"><b>God Never Forces Faith</b><span>The series hub: four voices across eighteen centuries.</span></a>
+  <a class="card" href="../african-revolutionary/"><b>1 · The African Revolutionary</b><span>Tertullian, Carthage, c. 197–212.</span></a>
+  <a class="card" href="../reasonable-revolutionary/"><b>2 · The Reasonable Revolutionary</b><span>John Locke, Dutch exile, 1689.</span></a>
+  <a class="card" href="../politics-of-the-lamb/"><b>3 · The Politics of the Lamb</b><span>John Howard Yoder, Indiana, 1972.</span></a>
+  <a class="card" href="../cruciform-revolution/"><b>4 · The Cruciform Revolution</b><span>Greg Boyd, Minnesota, 2004–2017.</span></a>
+  <a class="card" href="../four-voices/"><b>Four Voices, One Conviction</b><span>All four essays in one collection.</span></a>
+  </div>
 </div>
+<script>
+(function(){
+  var names=['guides','theology'];
+  function show(n){
+    for(var i=0;i<names.length;i++){
+      var on=names[i]===n;
+      document.getElementById(names[i]).style.display=on?'block':'none';
+      document.getElementById('tab-'+names[i]).setAttribute('aria-selected',on?'true':'false');
+    }
+  }
+  function fromHash(){show(location.hash==='#theology'?'theology':'guides');}
+  function wire(n){
+    document.getElementById('tab-'+n).onclick=function(){
+      show(n);
+      if(history.replaceState){history.replaceState(null,'','#'+n);}
+    };
+  }
+  for(var i=0;i<names.length;i++){wire(names[i]);}
+  document.getElementById('tabs').removeAttribute('hidden');
+  window.addEventListener('hashchange',fromHash);
+  fromHash();
+})();
+</script>
 </body>
 </html>
