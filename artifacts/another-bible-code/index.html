@@ -1,0 +1,365 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Another Bible Code</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;0,700;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap">
+<style>
+/* Layout: a single study column; the code legend doubles as a highlighter for every verse below it. */
+:root{
+  --bg:#0f1a2e; --surface:#16243d; --surface-2:#1c2d4a; --line:#2b3f62;
+  --fg:#e9e4d6; --muted:#a3abbd; --accent:#d4ad5a; --accent-ink:#0f1a2e;
+  --c-sin:#6fc79a; --c-sin-bg:rgba(111,199,154,.16);
+  --c-wd:#d4ad5a;  --c-wd-bg:rgba(212,173,90,.16);
+  --c-tr:#8fb3d9;  --c-tr-bg:rgba(143,179,217,.16);
+  --c-wr:#e46f7c;  --c-wr-bg:rgba(228,111,124,.17);
+  --display:"Cormorant","Cormorant Garamond",Georgia,serif;
+  --body:"Source Serif 4","Iowan Old Style",Georgia,serif;
+  --ui:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --bg:#efe4cc; --surface:#2a2420; --surface-2:#352d27; --line:#cdbb98;
+    --fg:#2a2420; --muted:#6b5d4d; --accent:#a8562e; --accent-ink:#f6eedb;
+    --c-sin:#7fd3a8; --c-sin-bg:rgba(127,211,168,.16);
+    --c-wd:#e2bd6c;  --c-wd-bg:rgba(226,189,108,.17);
+    --c-tr:#9fc0e0;  --c-tr-bg:rgba(159,192,224,.16);
+    --c-wr:#f08490;  --c-wr-bg:rgba(240,132,144,.17);
+    color-scheme:light;
+  }
+}
+:root[data-theme="light"]{
+  --bg:#efe4cc; --surface:#2a2420; --surface-2:#352d27; --line:#cdbb98;
+  --fg:#2a2420; --muted:#6b5d4d; --accent:#a8562e; --accent-ink:#f6eedb;
+  --c-sin:#7fd3a8; --c-sin-bg:rgba(127,211,168,.16);
+  --c-wd:#e2bd6c;  --c-wd-bg:rgba(226,189,108,.17);
+  --c-tr:#9fc0e0;  --c-tr-bg:rgba(159,192,224,.16);
+  --c-wr:#f08490;  --c-wr-bg:rgba(240,132,144,.17);
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#0f1a2e; --surface:#16243d; --surface-2:#1c2d4a; --line:#2b3f62;
+  --fg:#e9e4d6; --muted:#a3abbd; --accent:#d4ad5a; --accent-ink:#0f1a2e;
+  --c-sin:#6fc79a; --c-sin-bg:rgba(111,199,154,.16);
+  --c-wd:#d4ad5a;  --c-wd-bg:rgba(212,173,90,.16);
+  --c-tr:#8fb3d9;  --c-tr-bg:rgba(143,179,217,.16);
+  --c-wr:#e46f7c;  --c-wr-bg:rgba(228,111,124,.17);
+  color-scheme:dark;
+}
+/* cards are always dark (Navy, or Parchment's dark cards), so card text uses fixed card tokens */
+:root{ --card-fg:#ece6d6; --card-muted:#aab0bd; }
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.6;margin:0}
+.wrap{max-width:980px;margin:0 auto;padding-inline:20px;padding-block:28px 64px}
+h1,h2,h3{font-family:var(--display);font-weight:600;text-wrap:balance;margin:0;line-height:1.1}
+.eyebrow{font-family:var(--ui);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* header */
+header{display:grid;gap:14px;padding-block:8px 28px;border-bottom:1px solid var(--line)}
+header h1{font-size:clamp(40px,7vw,64px);letter-spacing:-.01em}
+.principle{font-family:var(--display);font-style:italic;font-size:clamp(22px,3.4vw,30px);line-height:1.25;color:var(--accent);max-width:30ch;margin:0}
+.byline{color:var(--muted);font-size:15px;margin:0;max-width:65ch}
+
+/* legend / highlighter */
+.code{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:12px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.code-inner{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.code-label{font-family:var(--ui);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.chip{font-family:var(--ui);font-size:14px;font-weight:600;border-radius:999px;padding:5px 12px 5px 8px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer;display:inline-flex;gap:7px;align-items:center}
+.chip .n{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font-size:12px;color:#14100c}
+.chip[data-el="sin"] .n{background:var(--c-sin)} .chip[data-el="wd"] .n{background:var(--c-wd)}
+.chip[data-el="tr"] .n{background:var(--c-tr)} .chip[data-el="wr"] .n{background:var(--c-wr)}
+.chip[aria-pressed="true"]{border-color:var(--fg)}
+.chip.reset{padding-left:12px;color:var(--muted)}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px 18px;font-family:var(--ui);font-size:14px;padding-block:8px 0}
+nav.toc a{color:var(--muted);text-decoration:none} nav.toc a:hover{color:var(--accent)}
+
+/* highlights */
+mark{background:none;color:inherit;padding:0 1px;border-radius:2px;transition:opacity .2s,background .2s}
+mark.sin{background:var(--c-sin-bg);box-shadow:inset 0 -2px 0 var(--c-sin)}
+mark.wd{background:var(--c-wd-bg);box-shadow:inset 0 -2px 0 var(--c-wd)}
+mark.tr{background:var(--c-tr-bg);box-shadow:inset 0 -2px 0 var(--c-tr)}
+mark.wr{background:var(--c-wr-bg);box-shadow:inset 0 -2px 0 var(--c-wr)}
+body.focus mark{opacity:.28;box-shadow:none;background:none}
+body.focus-sin mark.sin, body.focus-wd mark.wd, body.focus-tr mark.tr, body.focus-wr mark.wr{opacity:1;box-shadow:inset 0 -2px 0 currentColor}
+body.focus-sin mark.sin{background:var(--c-sin-bg);color:var(--c-sin)}
+body.focus-wd mark.wd{background:var(--c-wd-bg);color:var(--c-wd)}
+body.focus-tr mark.tr{background:var(--c-tr-bg);color:var(--c-tr)}
+body.focus-wr mark.wr{background:var(--c-wr-bg);color:var(--c-wr)}
+
+/* sections */
+section{padding-block:40px 8px;display:grid;gap:18px;scroll-margin-top:110px}
+.sec-head{display:grid;gap:8px;max-width:68ch}
+.sec-head h2{font-size:clamp(30px,4.6vw,40px)}
+.sec-head p{margin:0;color:var(--muted)}
+
+/* verse cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.card{background:var(--surface);color:var(--card-fg);border:1px solid var(--line);border-radius:6px;padding:18px 20px;display:grid;gap:10px;min-width:0;align-content:start}
+.ref{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.ref h3{font-size:24px;color:var(--c-wd)}
+.ver{font-family:var(--ui);font-size:12px;letter-spacing:.08em;color:var(--card-muted);border:1px solid rgba(170,176,189,.35);border-radius:3px;padding:1px 6px}
+.verse{margin:0;font-size:17px;line-height:1.7}
+.dots{display:flex;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%;opacity:.25}
+.dot.on{opacity:1}
+.dot.sin{background:var(--c-sin)} .dot.wd{background:var(--c-wd)} .dot.tr{background:var(--c-tr)} .dot.wr{background:var(--c-wr)}
+details{border-top:1px solid rgba(170,176,189,.2);padding-top:8px}
+summary{font-family:var(--ui);font-size:13px;letter-spacing:.06em;color:var(--card-muted);cursor:pointer}
+details p{margin:8px 0 0;font-size:15px;color:var(--card-muted)}
+
+/* pairs */
+.pair{background:var(--surface);color:var(--card-fg);border:1px solid var(--line);border-radius:6px;overflow:hidden;min-width:0}
+.pair-q{font-family:var(--display);font-size:24px;font-weight:600;padding:14px 20px;background:var(--surface-2);color:var(--c-wd)}
+.pair-cols{display:grid;grid-template-columns:1fr 1fr}
+.pair-cols>div{padding:16px 20px;display:grid;gap:8px;align-content:start;min-width:0}
+.pair-cols>div+div{border-left:1px solid rgba(170,176,189,.2)}
+.side{font-family:var(--ui);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--card-muted)}
+.side b{color:var(--card-fg);font-weight:600;letter-spacing:.04em;text-transform:none;font-size:14px;margin-left:6px}
+.pair-cols p{margin:0;font-size:16px}
+.pair-note{padding:10px 20px 14px;font-size:14px;color:var(--card-muted);border-top:1px solid rgba(170,176,189,.2);margin:0}
+.pairs{display:grid;gap:14px}
+@media (max-width:640px){.pair-cols{grid-template-columns:1fr}.pair-cols>div+div{border-left:0;border-top:1px solid rgba(170,176,189,.2)}}
+
+/* matrix */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:600px;color:var(--card-fg);font-size:15px}
+th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid rgba(170,176,189,.18)}
+thead th{font-family:var(--ui);font-size:13px;letter-spacing:.06em;color:var(--c-wd);background:var(--surface-2)}
+tbody th{font-family:var(--ui);font-weight:600;font-size:14px;white-space:nowrap}
+.yes{color:var(--c-tr)} .no{color:var(--c-wr)}
+td small{display:block;color:var(--card-muted);font-size:13px;margin-top:2px}
+
+/* conclusions */
+ol.concl{margin:0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:c}
+ol.concl li{counter-increment:c;display:grid;grid-template-columns:36px 1fr;gap:10px;align-items:baseline}
+ol.concl li::before{content:counter(c);font-family:var(--display);font-size:28px;font-weight:700;color:var(--accent)}
+.quote{font-family:var(--display);font-size:22px;font-style:italic;line-height:1.35;border-left:2px solid var(--accent);padding-left:16px;margin:0;max-width:60ch}
+.quote cite{display:block;font-family:var(--ui);font-style:normal;font-size:13px;color:var(--muted);margin-top:6px}
+
+.refs{display:flex;flex-wrap:wrap;gap:8px}
+.refs span{font-family:var(--ui);font-size:14px;border:1px solid var(--line);border-radius:3px;padding:3px 9px;color:var(--fg)}
+.small-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.small-grid .card h3{font-size:21px}
+
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:grid;gap:8px;max-width:75ch}
+footer p{margin:0}
+@media (prefers-reduced-motion: reduce){mark{transition:none}}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">Study notes · M. M. Campbell, <i>Light on the Dark Side of God</i>, chs. 2–3</div>
+  <h1>Another Bible Code</h1>
+  <p class="principle">“God allows Himself to be portrayed as doing what He does not prevent.”</p>
+  <p class="byline">Campbell’s claim: the wrath of God is His reluctant withdrawal from people who have chosen sin, which leaves them exposed to the destroyer or to the natural consequences of what they chose. These are the texts she uses to show it.</p>
+</header>
+
+<div class="code" role="region" aria-label="The four elements">
+  <div class="code-inner">
+    <span class="code-label">Highlight</span>
+    <button class="chip" data-el="sin" aria-pressed="false"><span class="n">1</span>Sin is chosen</button>
+    <button class="chip" data-el="wd" aria-pressed="false"><span class="n">2</span>God withdraws</button>
+    <button class="chip" data-el="tr" aria-pressed="false"><span class="n">3</span>Trouble results</button>
+    <button class="chip" data-el="wr" aria-pressed="false"><span class="n">4</span>Called His wrath</button>
+    <button class="chip reset" id="reset" hidden>Show all</button>
+  </div>
+  <nav class="toc" aria-label="Sections">
+    <a href="#four">Four-element texts</a><a href="#pairs">Paired texts</a><a href="#puzzles">Unanswered statements</a><a href="#job">Job: the control case</a><a href="#support">Supporting texts</a>
+  </nav>
+</div>
+
+<section id="four">
+  <div class="sec-head">
+    <div class="eyebrow">Chapter 3 · pp. 42–44</div>
+    <h2>Texts with all four elements</h2>
+    <p>Campbell says most texts carry only two or three of the elements. These six carry all four. She marked sin in brackets and wrath with slashes; the withdrawal and trouble highlights are added here.</p>
+  </div>
+  <div class="grid" id="fourGrid"></div>
+</section>
+
+<section id="pairs">
+  <div class="sec-head">
+    <div class="eyebrow">Chapters 2–3 · pp. 30–33, 49–50</div>
+    <h2>One act, two agents</h2>
+    <p>Her “One Perspective / Another Perspective” tables. In each, Scripture credits the same event to God in one place and to another actor in another. These pairs are her evidence for the governing principle.</p>
+  </div>
+  <div class="pairs" id="pairList"></div>
+</section>
+
+<section id="puzzles">
+  <div class="sec-head">
+    <div class="eyebrow">Chapter 2 · p. 32</div>
+    <h2>Statements with no counterpoint</h2>
+    <p>Texts where Scripture describes God as the source of harm and gives no clarifying text nearby. She reads them with the same principle.</p>
+  </div>
+  <div class="small-grid" id="puzzleGrid"></div>
+</section>
+
+<section id="job">
+  <div class="sec-head">
+    <div class="eyebrow">Chapter 3 · “The Job Syndrome”</div>
+    <h2>Job: the control case</h2>
+    <p>Job suffers the withdrawal and the trouble without having chosen sin. Campbell sets him beside Christ, the righteous one “made sin for us.” Comparing the three cases keeps judgment and testing apart.</p>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th scope="col">Element</th><th scope="col">Judgment<br><small style="color:inherit">Deut 31:17–18</small></th><th scope="col">Test<br><small style="color:inherit">Job</small></th><th scope="col">The cross<br><small style="color:inherit">Christ</small></th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1 · Sin chosen</th><td class="yes">Yes<small>“they have turned to other gods”</small></td><td class="no">No<small>“blameless and upright” (1:1)</small></td><td class="no">Not His own<small>“it was our sins He bore” (p. 44)</small></td></tr>
+        <tr><th scope="row">2 · God withdraws</th><td class="yes">Yes<small>“I will hide My face”</small></td><td class="yes">Yes<small>the hedge lowered (1:10, 12)</small></td><td class="yes">Yes<small>“why have You forsaken Me?”</small></td></tr>
+        <tr><th scope="row">3 · Trouble results</th><td class="yes">Yes<small>“devoured”</small></td><td class="yes">Yes<small>children, livestock, health</small></td><td class="yes">Yes<small>crucifixion</small></td></tr>
+        <tr><th scope="row">4 · Called wrath</th><td class="yes">Yes<small>“My anger”</small></td><td class="yes">Yes, by Job<small>“He tears me in His wrath” (16:9)</small></td><td class="yes">In effect<small>“smitten by God” (Isa 53:4)</small></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="small-grid" id="jobGrid"></div>
+
+  <div class="sec-head" style="margin-top:8px">
+    <div class="eyebrow">Her conclusions from Job · p. 46</div>
+  </div>
+  <ol class="concl">
+    <li><span>Satan, the destroyer, is the executor of human suffering.</span></li>
+    <li><span>When entrenched sin deprives God of authority to shield, He has no option but to release the protecting “hedge.”</span></li>
+    <li><span>God sets the boundaries for Satan’s destructive work: Job’s possessions first, then his body, sparing his life. At world’s end His judgments fall “without mixture.”</span></li>
+    <li><span>God takes the blame. He sees and describes Himself as doing what He does not prevent.</span></li>
+  </ol>
+</section>
+
+<section id="support">
+  <div class="sec-head">
+    <div class="eyebrow">Chapter 3 · supporting texts</div>
+    <h2>Who left whom</h2>
+    <p>Her answer to the obvious objection that God promised never to leave.</p>
+  </div>
+  <div class="small-grid" id="supportGrid"></div>
+
+  <blockquote class="quote">“God truly is always with us. But He has given us freedom, and we, through neglect or conscious exercise of our free will, have the option to leave Him. Yet when we leave Him, it often appears that God has left us!”<cite>Campbell, p. 48</cite></blockquote>
+
+  <div class="sec-head" style="margin-top:12px">
+    <div class="eyebrow">Cited by reference only</div>
+    <p>Texts she cites without quoting. They are listed here without their wording.</p>
+  </div>
+  <div class="refs">
+    <span>Job 1:10 · the hedge</span><span>Job 1:12; 2:6 · limits set</span><span>Job 42:7 · Job spoke rightly</span>
+    <span>Isa 24:5 · land defiled</span><span>Ps 106:38 · land defiled</span><span>Num 35:33–34 · land defiled</span>
+    <span>John 9:41 · accountable for light</span><span>Ps 50:21 · God patterned after us</span><span>Rev 14:10 · “without mixture”</span>
+  </div>
+</section>
+
+<footer>
+  <p>Verse wording is reproduced as Campbell prints it in <i>Light on the Dark Side of God</i>, condensed 3rd ed. (2018), including her ellipses and bracketed insertions. Her markers for sin and wrath have been converted to highlights; withdrawal and trouble highlights are added. Page numbers refer to that edition.</p>
+  <p>Scripture taken from the New King James Version®. Copyright © 1982 by Thomas Nelson. Used by permission. Other quotations as marked: NASB, NRSV, KJV.</p>
+  <p>Ray Foucher’s list of 70+ four-element texts (cited in her n. 15) is not included here.</p>
+</footer>
+</div>
+
+<script>
+// {s:..} sin chosen · {w:..} God withdraws · {t:..} trouble · {a:..} wrath / anger
+const FOUR = [
+ {ref:"Deuteronomy 31:17–18", ver:"NKJV",
+  text:"Then {a:My anger shall be aroused against them} in that day, and {w:I will forsake them, and I will hide My face from them}, and {t:they shall be devoured. And many evils and troubles shall befall them}, so that they will say in that day, “Have not these evils come upon us {w:because our God is not among us}?” And {w:I will surely hide My face} in that day because of all the {s:evil} which they have done, in that {s:they have turned to other gods}.",
+  note:"Her lead text. The people themselves name the cause: “our God is not among us.” Withdrawal is stated three times."},
+ {ref:"Jeremiah 33:5", ver:"NKJV",
+  text:"{t:I will slay} in {a:My anger and My fury} all for whose {s:wickedness} {w:I have hidden My face} from this city.",
+  note:"The active verb (“I will slay”) stands beside the explanation (“I have hidden My face”) in the same sentence."},
+ {ref:"2 Chronicles 29:6, 8", ver:"NKJV",
+  text:"For our fathers have {s:trespassed} and done {s:evil} in the eyes of the Lord our God. . . . Therefore {a:the wrath of the Lord} fell upon Judah and Jerusalem, and {w:he has given them up} {t:to trouble}…",
+  note:"Hezekiah’s reading of Judah’s history: wrath is defined by “given them up.”"},
+ {ref:"2 Kings 17:17–20", ver:"NKJV",
+  text:"{s:They caused their sons and daughters to pass through the fire, practiced witchcraft and soothsaying, and sold themselves to do evil} in the sight of the Lord, to provoke Him to {a:anger}. Therefore, the Lord was {a:very angry} with Israel, and {w:removed them from His sight}. . . . The Lord {w:rejected} all the descendants of Israel, {t:afflicted them}, and {w:delivered them into the hand of plunderers}, until He had cast them from His sight.",
+  note:"The fall of the northern kingdom. The agents of harm are named: “plunderers.”"},
+ {ref:"Isaiah 57:17", ver:"NKJV",
+  text:"For the {s:iniquity of his covetousness} {a:I was angry} and {t:struck him}; {w:I hid} and {a:was angry}.",
+  note:"The shortest of the six. “Struck” and “hid” sit side by side as two descriptions of one event."},
+ {ref:"1 Kings 14:15–16", ver:"NKJV",
+  text:"For the Lord will {t:strike Israel, as a reed is shaken in the water. He will uproot Israel from this good land} which He gave to their fathers, and will scatter them beyond the River, because they have {s:made their wooden images} provoking the Lord to {a:anger}. And {w:He will give Israel up} {s:because of the sins of Jeroboam}, who {s:sinned} and who {s:made Israel sin}.",
+  note:"Ahijah’s prophecy. The violent verbs resolve into “He will give Israel up.”"}
+];
+
+const PAIRS = [
+ {q:"Who moved David to number Israel?", a:{r:"2 Samuel 24:1",v:"NKJV",t:"{a:[T]he anger of the Lord was aroused} against Israel, and He moved David … to … number Israel and Judah."}, b:{r:"1 Chronicles 21:1",v:"NKJV",t:"Now Satan stood up against Israel and moved David to number Israel."}, n:"The clearest case. A later writer names the agent the earlier one credited to God."},
+ {q:"Who killed the firstborn of Egypt?", a:{r:"Exodus 12:12",v:"NKJV",t:"For I will pass through the land of Egypt on that night, and will strike all the firstborn in the land of Egypt, both man and beast; against all the gods of Egypt I will execute judgment: I am the Lord."}, b:{r:"Exodus 12:23",v:"NKJV",t:"For the Lord will pass through to strike the Egyptians; and when He sees the blood on the lintel and on the two doorposts, the Lord will pass over the door and {w:not allow the destroyer} to come into your houses to strike you."}, n:"Two actors on one stage: the Lord, and “the destroyer” He holds back where the blood is."},
+ {q:"Who assaulted Job?", a:{r:"Job 1:11; 2:3",v:"NKJV",t:"[Satan:] “Stretch out Your hand and touch all that he has, and he will surely curse You to Your face!” … [God to Satan:] “[Y]ou incited Me against him to destroy him without cause.”"}, b:{r:"Job 1:12",v:"NKJV",t:"“Behold, all that he has is in your power.”"}, n:"Campbell: “Here we catch God in the very act of accepting blame for destruction He only allowed.”"},
+ {q:"Did the Father kill Jesus?", a:{r:"Mark 14:27; Isaiah 53:4",v:"NKJV",t:"“I [God] will strike the Shepherd.” … We esteemed Him stricken, smitten by God."}, b:{r:"Mark 15:34",v:"NKJV",t:"“My God, My God, {w:why have You forsaken Me}?”"}, n:"Her key case. The Father’s role was to withdraw protection and release His Son to the powers of darkness."},
+ {q:"Who hardened Pharaoh’s heart?", a:{r:"Exodus 4:21",v:"NKJV",t:"And the Lord said to Moses, “When you go back to Egypt, see that you do all those wonders before Pharaoh which I have put in your hand. But I will harden his heart so that he will not let the people go.”"}, b:{r:"Exodus 8:15, 32",v:"NKJV",t:"But when Pharaoh saw that there was relief, {s:he hardened his heart} and did not heed them, as the Lord had said … But Pharaoh {s:hardened his heart} at this time also; neither would he let the people go."}, n:""},
+ {q:"Who killed Saul?", a:{r:"1 Chronicles 10:13–14",v:"NKJV",t:"So Saul died for his {s:unfaithfulness} which he had committed against the Lord, because he {s:did not keep the word of the Lord}, and also because he {s:consulted a medium for guidance}, [b]ut he did not inquire of the Lord; therefore, He [God] killed him, and turned the kingdom over to David, the son of Jesse."}, b:{r:"1 Chronicles 10:4, 6",v:"NKJV",t:"Saul said to his armorbearer, “Draw your sword, and thrust me through with it” … But his armorbearer would not. … Therefore, Saul took a sword and fell on it. … So Saul … died."}, n:"Both accounts are in the same chapter."},
+ {q:"Who sends a lying spirit?", a:{r:"1 Kings 22:20, 22",v:"NKJV",t:"[T]he Lord said, “Who will persuade Ahab to go up that he may fall at Ramoth Gilead?” … [A] spirit came forward and stood before the Lord and said … “I will go out and be a lying spirit in the mouth of all his prophets.”"}, b:{r:"Hebrews 6:18; Titus 1:2",v:"NKJV",t:"[I]t is impossible for God to lie … God … cannot lie."}, n:"She notes no clarifying text nearby."},
+ {q:"Who deceives?", a:{r:"Ezekiel 14:9",v:"NRSV",t:"If a prophet is deceived and speaks a word, I, the Lord, have deceived that prophet . . . ."}, b:{r:"Revelation 20:8, 10",v:"KJV",t:"[Satan] shall go out to deceive the nations which are in the four quarters of the earth. … The devil . . . deceived them."}, n:""},
+ {q:"Whose idea was it to spy out the land?", a:{r:"Numbers 13:1–2",v:"NKJV",t:"And the Lord spoke to Moses, saying, “Send men to spy out the land of Canaan, which I am giving to the children of Israel.”"}, b:{r:"Deuteronomy 1:22",v:"NKJV",t:"And everyone of you came near to me and said, ‘Let us send men before us, and let them search out the land.’"}, n:"A case with no harm in it. The pattern of attribution is the same."},
+ {q:"Is God furious?", a:{r:"Jeremiah 6:11",v:"NKJV",t:"I am full of {a:the fury of the Lord}."}, b:{r:"Isaiah 27:4",v:"NKJV",t:"Fury is not in Me."}, n:""}
+];
+
+const PUZZLES = [
+ {ref:"1 Samuel 16:14",ver:"KJV",text:"But {w:the Spirit of the Lord departed from Saul}, and {t:an evil spirit from the Lord troubled him}.",note:"The book prints this as 16:11; the verse is 16:14."},
+ {ref:"2 Thessalonians 2:11",ver:"NKJV",text:"God will send them [the wicked] strong delusion."},
+ {ref:"Lamentations 3:38",ver:"",text:"Is it not from the mouth of the Most High that good and bad come?"},
+ {ref:"Isaiah 45:7",ver:"NKJV",text:"I … [the Lord] create calamity [evil]."},
+ {ref:"Leviticus 14:34",ver:"NKJV",text:"When you have come into the land of Canaan … and I put the leprous plague in a house …"}
+];
+
+const JOB = [
+ {ref:"Job 16:9",ver:"NKJV",text:"He tears me {a:in His wrath}."},
+ {ref:"Job 19:11",ver:"NKJV",text:"He kindles {a:His wrath} against me."},
+ {ref:"Job 14:13",ver:"NKJV",text:"Oh, that You would hide me in the grave, that You would conceal me until {a:Your wrath} is past."},
+ {ref:"Job 16:11",ver:"NKJV",text:"God {w:has delivered me to the ungodly, and turned me over to the hands of the wicked}.",note:"Job names the mechanism his friends missed."},
+ {ref:"Job 42:11",ver:"NKJV",text:"They comforted and consoled him over all the trouble the Lord had brought upon him.",note:"“There is a sense in which this is a true statement, but it is certainly not the whole story.” (p. 50)"},
+ {ref:"Job 42:10",ver:"NKJV",text:"The Lord restored Job’s losses when he prayed for his friends. Indeed the Lord gave Job twice as much as he had before."}
+];
+
+const SUPPORT = [
+ {ref:"2 Chronicles 15:2",ver:"NASB",text:"[T]he Lord is with you when you are with Him. And if you seek Him, He will let you find Him; but {s:if you forsake Him}, {w:He will forsake you}.",note:"The order matters to her: the human departure comes first."},
+ {ref:"Hebrews 13:5",ver:"KJV",text:"I will never leave thee or forsake thee.",note:"The promise she reconciles with 2 Chron 15:2."},
+ {ref:"Ezekiel 6:9",ver:"NRSV",text:"I was crushed by their wanton heart that {s:turned away from me}.",note:"Wrath as grief: what God feels when He must stand down."},
+ {ref:"Psalm 78:40–41",ver:"NRSV",text:"How often they {s:rebelled} against . . . [Me] in the wilderness and grieved . . . [Me] in the desert! They tested God again and again, and provoked the Holy One of Israel."},
+ {ref:"Hosea 11:8",ver:"NKJV",text:"How can I {w:give you up}, Ephraim? How can I {w:hand you over}, Israel? How can I make you like Admah? How can I set you like Zeboiim? My heart churns within Me. My sympathy is stirred.",note:"From her Sodom chapter (p. 54). Admah and Zeboiim were destroyed with Sodom, so she reads that fire as a handing over too."},
+ {ref:"Isaiah 22:8",ver:"NKJV",text:"He {w:removed the protection} of [Israel and] Judah.",note:"Chapter 4, p. 57. Her “crystal-clear language” for what Babylon’s conquest was."}
+];
+
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const MAP = {s:"sin",w:"wd",t:"tr",a:"wr"};
+const mark = s => esc(s).replace(/\{([swta]):([^}]*)\}/g,(m,k,t)=>`<mark class="${MAP[k]}">${t}</mark>`);
+const has = (s,k) => s.includes("{"+k+":");
+const dots = s => `<div class="dots" aria-hidden="true">${["s","w","t","a"].map(k=>`<span class="dot ${MAP[k]} ${has(s,k)?"on":""}"></span>`).join("")}</div>`;
+const verTag = v => v ? `<span class="ver">${v}</span>` : "";
+
+function card(o, withDots){
+  return `<article class="card">
+    <div class="ref"><h3>${o.ref}</h3>${verTag(o.ver)}</div>
+    ${withDots?dots(o.text):""}
+    <p class="verse">${mark(o.text)}</p>
+    ${o.note?`<details><summary>Note</summary><p>${esc(o.note)}</p></details>`:""}
+  </article>`;
+}
+document.getElementById("fourGrid").innerHTML = FOUR.map(o=>card(o,true)).join("");
+document.getElementById("puzzleGrid").innerHTML = PUZZLES.map(o=>card(o,false)).join("");
+document.getElementById("jobGrid").innerHTML = JOB.map(o=>card(o,false)).join("");
+document.getElementById("supportGrid").innerHTML = SUPPORT.map(o=>card(o,false)).join("");
+document.getElementById("pairList").innerHTML = PAIRS.map(p=>`<article class="pair">
+  <div class="pair-q">${esc(p.q)}</div>
+  <div class="pair-cols">
+    <div><div class="side">God as agent<b>${p.a.r}</b> ${verTag(p.a.v)}</div><p>${mark(p.a.t)}</p></div>
+    <div><div class="side">Another agent<b>${p.b.r}</b> ${verTag(p.b.v)}</div><p>${mark(p.b.t)}</p></div>
+  </div>
+  ${p.n?`<p class="pair-note">${esc(p.n)}</p>`:""}
+</article>`).join("");
+
+// highlighter
+const chips=[...document.querySelectorAll(".chip[data-el]")], reset=document.getElementById("reset");
+let active=null;
+function apply(el){
+  active = (active===el)?null:el;
+  document.body.className = active ? "focus focus-"+active : "";
+  chips.forEach(c=>c.setAttribute("aria-pressed", String(c.dataset.el===active)));
+  reset.hidden = !active;
+  try{ localStorage.setItem("abc-focus", active||""); }catch(e){}
+}
+chips.forEach(c=>c.addEventListener("click",()=>apply(c.dataset.el)));
+reset.addEventListener("click",()=>{ if(active) apply(active); });
+try{ const s=localStorage.getItem("abc-focus"); if(s) apply(s); }catch(e){}
+</script>
+
+</body></html>
