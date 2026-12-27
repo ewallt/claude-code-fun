@@ -30,7 +30,7 @@ Tom's claude.ai artifacts don't open on his older iPhone: every browser shows an
 |---|---|---|
 | https://ewallt.github.io/claude-code-fun/artifacts/ | for anyone | Theology collection: 15 finished pieces, including the "God Never Forces Faith" series |
 | https://ewallt.github.io/claude-code-fun/theology/ | for anyone | Theology showcase hub (Good Samaritan, He Emptied Himself, Love Your Enemies, One Fire, Woman at the Well) |
-| https://ewallt.github.io/claude-code-fun/artifacts/mark/ | for Mark | Mark's list page: three guides (Claude basics, Enhanced Chat, Fiverr voice-over) |
+| https://ewallt.github.io/claude-code-fun/artifacts/mark/ | for Mark | Mark's list page, two tabs: Guides (Claude basics, Enhanced Chat, Fiverr voice-over) and Theology (the same 15 pieces as the theology collection; when that list changes, update this tab too). Add `#theology` to open on the Theology tab |
 
 ## Individual pages
 
