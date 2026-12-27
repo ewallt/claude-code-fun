@@ -13,6 +13,19 @@
   a.card{display:block;background:#12264A;border:1px solid #2A4270;border-radius:12px;padding:14px 16px;margin:0 0 10px;text-decoration:none}
   a.card b{display:block;color:#F2EBD9;font-weight:500;font-size:19px}
   a.card span{color:#A9B3C6;font-size:14px}
+  .tabs{margin:0 0 8px;font-size:0}
+  .tabs[hidden]{display:none}
+  .tabs button{width:50%;box-sizing:border-box;margin:0;padding:12px 8px;font:600 16px -apple-system,Helvetica,Arial,sans-serif;color:#C7CEDB;background:#12264A;border:1px solid #2A4270;border-radius:12px 0 0 12px;-webkit-appearance:none;appearance:none;cursor:pointer}
+  .tabs button+button{border-left:0;border-radius:0 12px 12px 0}
+  .tabs button[aria-selected=true]{background:#EFCE83;color:#0B1A33;border-color:#EFCE83}
+  .tabs button{font-size:14px;padding:12px 4px;border-radius:0;vertical-align:top}
+  .tabs button+button{border-left:0;border-radius:0}
+  .tabs button:first-child{border-radius:12px 0 0 12px}
+  .tabs button:last-child{border-radius:0 12px 12px 0}
+  .intro{margin:28px 0 20px}
+  .intro .lead{color:#F2EBD9;font-size:24px;line-height:1.35;margin:0 0 12px}
+  .intro .lead em{color:#EFCE83}
+  .intro p{margin:0}
 </style>
 </head>
 <body>
@@ -20,6 +33,12 @@
   <h1>Tom's Artifacts</h1>
   <p class="sub">Static copies of my Claude artifacts, readable on any device.</p>
 
+  <div class="tabs" id="tabs" role="tablist" hidden>
+    <button type="button" role="tab" id="tab-theology" aria-controls="theology">Theology</button>
+    <button type="button" role="tab" id="tab-better" aria-controls="better">Better Than That</button>
+  </div>
+
+  <div id="theology" role="tabpanel" aria-labelledby="tab-theology">
   <h2>Theology</h2>
   <a class="card" href="significance-of-a-comma/"><b>The Significance of a Comma</b><span>Luke 23:43 and the case for "I tell you today."</span></a>
   <a class="card" href="acts-4-28/"><b>Acts 4:28 Reconsidered</b><span>Not a settled verse.</span></a>
@@ -45,6 +64,38 @@
   <a class="card" href="politics-of-the-lamb/"><b>3 · The Politics of the Lamb</b><span>John Howard Yoder, Indiana, 1972.</span></a>
   <a class="card" href="cruciform-revolution/"><b>4 · The Cruciform Revolution</b><span>Greg Boyd, Minnesota, 2004–2017.</span></a>
   <a class="card" href="four-voices/"><b>Four Voices, One Conviction</b><span>All four essays in one collection.</span></a>
+  </div>
+
+  <div id="better" role="tabpanel" aria-labelledby="tab-better">
+  <div class="intro">
+    <p class="lead">However good you think God is, <em>He's better than that.</em></p>
+    <p>Jesus said, “He who has seen Me has seen the Father” (John 14:9). “No one has seen God at any time. His only Son, who knew Him best, has shown us what He is really like” (John 1:18, paraphrased). As we keep looking at God through Jesus, He keeps turning out to be better than we thought.</p>
+  </div>
+  <a class="card" href="better-than-that/"><b>Better Than That: Adventist Foundation</b><span>The Great Controversy over God's character. Written for Seventh-day Adventists.</span></a>
+  </div>
 </div>
+<script>
+(function(){
+  var names=['theology','better'];
+  function show(n){
+    for(var i=0;i<names.length;i++){
+      var on=names[i]===n;
+      document.getElementById(names[i]).style.display=on?'block':'none';
+      document.getElementById('tab-'+names[i]).setAttribute('aria-selected',on?'true':'false');
+    }
+  }
+  function fromHash(){var h=location.hash.slice(1);show(names.indexOf(h)>-1?h:names[0]);}
+  function wire(n){
+    document.getElementById('tab-'+n).onclick=function(){
+      show(n);
+      if(history.replaceState){history.replaceState(null,'','#'+n);}
+    };
+  }
+  for(var i=0;i<names.length;i++){wire(names[i]);}
+  document.getElementById('tabs').removeAttribute('hidden');
+  window.addEventListener('hashchange',fromHash);
+  fromHash();
+})();
+</script>
 </body>
 </html>
