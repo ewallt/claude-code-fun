@@ -53,7 +53,7 @@ All are under `https://ewallt.github.io/claude-code-fun/artifacts/`. The last co
 | politics-of-the-lamb/ | for anyone | Series no. 3: John Howard Yoder | 2bf1a20e-037a-4767-997b-ef33918f86dd |
 | cruciform-revolution/ | for anyone | Series no. 4: Greg Boyd | 0b4ff970-c8b6-4fa4-91c3-93858cb77e56 |
 | four-voices/ | for anyone | Four Voices, One Conviction: the series in one collection | 442f91b3-70c0-4a30-99c1-f5f88ace5bca |
-| better-than-that/ | for anyone | Better Than That: Adventist Foundation. Written for Adventists; kept in its own tab. Reader-facing sections only, not the drafting notes | 2be51ad0-a81c-4e9c-883d-eb94164f6e72 (Claude Doc) |
+| better-than-that/ | for anyone | Better Than That: Adventist Foundation. Written for Adventists; kept in its own tab. Reader-facing sections only, not the drafting notes. The same text appears in full in the Better Than That tabs; after editing it, run `tools/inline_better.py` | 2be51ad0-a81c-4e9c-883d-eb94164f6e72 (Claude Doc) |
 
 ## For Mark
 
